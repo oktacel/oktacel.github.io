@@ -1,0 +1,2919 @@
+{
+  "version": "1.0-RFC-session-4",
+  "byte_order": "little",
+  "bit_numbering": "packet bit 0 is word 0 bit 0; packet bit 32 is word 1 bit 0",
+  "reserved_bits": "zero",
+  "ext_payload_tag": {
+    "start": 62,
+    "width": 2,
+    "value": 3
+  },
+  "layouts": {
+    "none": {},
+    "rrr": {
+      "rd": [
+        [
+          19,
+          5
+        ]
+      ],
+      "rs1": [
+        [
+          14,
+          5
+        ]
+      ],
+      "rs2": [
+        [
+          9,
+          5
+        ]
+      ]
+    },
+    "rr": {
+      "rd": [
+        [
+          19,
+          5
+        ]
+      ],
+      "rs1": [
+        [
+          14,
+          5
+        ]
+      ]
+    },
+    "cmp": {
+      "pd": [
+        [
+          19,
+          3
+        ]
+      ],
+      "rs1": [
+        [
+          14,
+          5
+        ]
+      ],
+      "rs2": [
+        [
+          9,
+          5
+        ]
+      ]
+    },
+    "pb": {
+      "pd": [
+        [
+          19,
+          3
+        ]
+      ],
+      "ps": [
+        [
+          14,
+          3
+        ]
+      ],
+      "pt": [
+        [
+          9,
+          3
+        ]
+      ]
+    },
+    "pn": {
+      "pd": [
+        [
+          19,
+          3
+        ]
+      ],
+      "ps": [
+        [
+          14,
+          3
+        ]
+      ]
+    },
+    "sel": {
+      "rd": [
+        [
+          19,
+          5
+        ]
+      ],
+      "rs1": [
+        [
+          14,
+          5
+        ]
+      ],
+      "rs2": [
+        [
+          9,
+          5
+        ]
+      ],
+      "ps": [
+        [
+          0,
+          3
+        ]
+      ]
+    },
+    "pmask": {
+      "ps": [
+        [
+          19,
+          3
+        ]
+      ],
+      "inv_mask": [
+        [
+          14,
+          4
+        ]
+      ],
+      "count_minus_one": [
+        [
+          12,
+          2
+        ]
+      ]
+    },
+    "imm": {
+      "rd": [
+        [
+          19,
+          5
+        ]
+      ],
+      "rs1": [
+        [
+          14,
+          5
+        ]
+      ],
+      "imm:s": [
+        [
+          0,
+          14
+        ]
+      ]
+    },
+    "info": {
+      "rd": [
+        [
+          19,
+          5
+        ]
+      ],
+      "query_id": [
+        [
+          0,
+          14
+        ]
+      ]
+    },
+    "csr": {
+      "rd": [
+        [
+          19,
+          5
+        ]
+      ],
+      "rs1": [
+        [
+          14,
+          5
+        ]
+      ],
+      "csr": [
+        [
+          0,
+          12
+        ]
+      ]
+    },
+    "mem": {
+      "ps": [
+        [
+          21,
+          3
+        ]
+      ],
+      "reg": [
+        [
+          16,
+          5
+        ]
+      ],
+      "base": [
+        [
+          11,
+          5
+        ]
+      ],
+      "offset:s": [
+        [
+          0,
+          11
+        ]
+      ]
+    },
+    "idx": {
+      "ps": [
+        [
+          21,
+          3
+        ]
+      ],
+      "reg": [
+        [
+          16,
+          5
+        ]
+      ],
+      "base": [
+        [
+          11,
+          5
+        ]
+      ],
+      "index": [
+        [
+          6,
+          5
+        ]
+      ],
+      "scale": [
+        [
+          4,
+          2
+        ]
+      ]
+    },
+    "branch": {
+      "ps": [
+        [
+          21,
+          3
+        ]
+      ],
+      "disp:s": [
+        [
+          0,
+          11
+        ]
+      ]
+    },
+    "call": {
+      "disp:s": [
+        [
+          0,
+          21
+        ]
+      ]
+    },
+    "jumpreg": {
+      "rs1": [
+        [
+          11,
+          5
+        ]
+      ]
+    },
+    "long": {
+      "rd": [
+        [
+          16,
+          5
+        ]
+      ],
+      "rs1": [
+        [
+          11,
+          5
+        ]
+      ],
+      "imm:s": [
+        [
+          32,
+          30
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    "li": {
+      "rd": [
+        [
+          16,
+          5
+        ]
+      ],
+      "imm:s": [
+        [
+          32,
+          30
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    "longbranch": {
+      "ps": [
+        [
+          21,
+          3
+        ]
+      ],
+      "disp:s": [
+        [
+          32,
+          30
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    "longcall": {
+      "disp:s": [
+        [
+          32,
+          30
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    "am": {
+      "rd": [
+        [
+          16,
+          5
+        ]
+      ],
+      "base": [
+        [
+          11,
+          5
+        ]
+      ],
+      "rs2": [
+        [
+          6,
+          5
+        ]
+      ],
+      "order": [
+        [
+          32,
+          3
+        ]
+      ],
+      "scope": [
+        [
+          35,
+          3
+        ]
+      ]
+    },
+    "cas": {
+      "rd": [
+        [
+          16,
+          5
+        ]
+      ],
+      "base": [
+        [
+          11,
+          5
+        ]
+      ],
+      "rs2": [
+        [
+          6,
+          5
+        ]
+      ],
+      "expected": [
+        [
+          38,
+          5
+        ]
+      ],
+      "order": [
+        [
+          32,
+          3
+        ]
+      ],
+      "scope": [
+        [
+          35,
+          3
+        ]
+      ]
+    },
+    "fence": {
+      "order": [
+        [
+          32,
+          3
+        ]
+      ],
+      "scope": [
+        [
+          35,
+          3
+        ]
+      ]
+    },
+    "cbo": {
+      "base": [
+        [
+          14,
+          5
+        ]
+      ]
+    },
+    "icinv": {
+      "base": [
+        [
+          14,
+          5
+        ]
+      ],
+      "size": [
+        [
+          9,
+          5
+        ]
+      ]
+    },
+    "dma": {
+      "tile": [
+        [
+          16,
+          3
+        ]
+      ],
+      "desc": [
+        [
+          11,
+          3
+        ]
+      ],
+      "rx": [
+        [
+          6,
+          5
+        ]
+      ],
+      "ry": [
+        [
+          0,
+          5
+        ]
+      ],
+      "ticket": [
+        [
+          32,
+          3
+        ]
+      ],
+      "wg": [
+        [
+          35,
+          1
+        ]
+      ],
+      "local": [
+        [
+          36,
+          5
+        ]
+      ]
+    },
+    "wait": {
+      "ticket": [
+        [
+          16,
+          3
+        ]
+      ],
+      "threshold": [
+        [
+          32,
+          16
+        ]
+      ]
+    },
+    "setvl": {
+      "rd": [
+        [
+          19,
+          5
+        ]
+      ],
+      "rs1": [
+        [
+          14,
+          5
+        ]
+      ],
+      "fmt": [
+        [
+          0,
+          4
+        ]
+      ]
+    },
+    "vrr": {
+      "vd": [
+        [
+          19,
+          5
+        ]
+      ],
+      "vs1": [
+        [
+          14,
+          5
+        ]
+      ],
+      "vs2": [
+        [
+          9,
+          5
+        ]
+      ],
+      "fmt": [
+        [
+          0,
+          4
+        ]
+      ]
+    },
+    "vext": {
+      "vd": [
+        [
+          16,
+          5
+        ]
+      ],
+      "vs1": [
+        [
+          11,
+          5
+        ]
+      ],
+      "vs2": [
+        [
+          6,
+          5
+        ]
+      ],
+      "fmt": [
+        [
+          0,
+          6
+        ]
+      ],
+      "vs3": [
+        [
+          32,
+          5
+        ]
+      ],
+      "ps": [
+        [
+          21,
+          3
+        ]
+      ]
+    },
+    "pl": {
+      "pd": [
+        [
+          19,
+          3
+        ]
+      ],
+      "rs1": [
+        [
+          14,
+          5
+        ]
+      ]
+    },
+    "vld": {
+      "vd": [
+        [
+          16,
+          5
+        ]
+      ],
+      "base": [
+        [
+          11,
+          5
+        ]
+      ],
+      "fmt": [
+        [
+          0,
+          6
+        ]
+      ],
+      "ps": [
+        [
+          21,
+          3
+        ]
+      ]
+    },
+    "wave": {
+      "ps": [
+        [
+          21,
+          3
+        ]
+      ],
+      "taken:s": [
+        [
+          0,
+          16
+        ]
+      ],
+      "join:s": [
+        [
+          32,
+          24
+        ]
+      ]
+    },
+    "vpred": {
+      "vd": [
+        [
+          16,
+          5
+        ]
+      ],
+      "vs1": [
+        [
+          11,
+          5
+        ]
+      ],
+      "vs2": [
+        [
+          6,
+          5
+        ]
+      ],
+      "fmt": [
+        [
+          0,
+          6
+        ]
+      ],
+      "ps": [
+        [
+          21,
+          3
+        ]
+      ]
+    },
+    "red": {
+      "rd": [
+        [
+          16,
+          5
+        ]
+      ],
+      "vs1": [
+        [
+          11,
+          5
+        ]
+      ],
+      "fmt": [
+        [
+          0,
+          6
+        ]
+      ],
+      "ps": [
+        [
+          21,
+          3
+        ]
+      ]
+    },
+    "dset": {
+      "desc": [
+        [
+          16,
+          3
+        ]
+      ],
+      "lo": [
+        [
+          11,
+          5
+        ]
+      ],
+      "hi": [
+        [
+          6,
+          5
+        ]
+      ]
+    },
+    "td": {
+      "td": [
+        [
+          16,
+          3
+        ]
+      ]
+    },
+    "mma": {
+      "td": [
+        [
+          16,
+          3
+        ]
+      ],
+      "vs1": [
+        [
+          11,
+          5
+        ]
+      ],
+      "vs2": [
+        [
+          6,
+          5
+        ]
+      ],
+      "fmt": [
+        [
+          0,
+          6
+        ]
+      ],
+      "m_minus_one": [
+        [
+          32,
+          6
+        ]
+      ],
+      "n_minus_one": [
+        [
+          38,
+          6
+        ]
+      ]
+    },
+    "mma4": {
+      "td": [
+        [
+          16,
+          3
+        ]
+      ],
+      "vs1": [
+        [
+          11,
+          5
+        ]
+      ],
+      "vs2": [
+        [
+          6,
+          5
+        ]
+      ],
+      "fmt": [
+        [
+          0,
+          6
+        ]
+      ],
+      "m_minus_one": [
+        [
+          32,
+          6
+        ]
+      ],
+      "n_minus_one": [
+        [
+          38,
+          6
+        ]
+      ],
+      "aux": [
+        [
+          44,
+          5
+        ]
+      ]
+    },
+    "tcvt": {
+      "vd": [
+        [
+          16,
+          5
+        ]
+      ],
+      "ts": [
+        [
+          11,
+          3
+        ]
+      ],
+      "row": [
+        [
+          6,
+          5
+        ]
+      ],
+      "fmt": [
+        [
+          0,
+          6
+        ]
+      ],
+      "src_fmt": [
+        [
+          32,
+          6
+        ]
+      ],
+      "n_minus_one": [
+        [
+          38,
+          6
+        ]
+      ],
+      "row_hi": [
+        [
+          44,
+          1
+        ]
+      ]
+    },
+    "tex": {
+      "vd": [
+        [
+          16,
+          5
+        ]
+      ],
+      "desc": [
+        [
+          11,
+          3
+        ]
+      ],
+      "vs1": [
+        [
+          6,
+          5
+        ]
+      ],
+      "ticket": [
+        [
+          32,
+          3
+        ]
+      ]
+    },
+    "raybox": {
+      "pd": [
+        [
+          16,
+          3
+        ]
+      ],
+      "vs1": [
+        [
+          11,
+          5
+        ]
+      ],
+      "vs2": [
+        [
+          6,
+          5
+        ]
+      ],
+      "rs1": [
+        [
+          32,
+          5
+        ]
+      ]
+    },
+    "raytri": {
+      "vd": [
+        [
+          16,
+          5
+        ]
+      ],
+      "vs1": [
+        [
+          11,
+          5
+        ]
+      ],
+      "vs2": [
+        [
+          6,
+          5
+        ]
+      ],
+      "rs1": [
+        [
+          32,
+          5
+        ]
+      ]
+    },
+    "shuffle": {
+      "vd": [
+        [
+          16,
+          5
+        ]
+      ],
+      "vs1": [
+        [
+          11,
+          5
+        ]
+      ],
+      "vs2": [
+        [
+          6,
+          5
+        ]
+      ],
+      "fmt": [
+        [
+          0,
+          6
+        ]
+      ],
+      "ps": [
+        [
+          21,
+          3
+        ]
+      ],
+      "mode": [
+        [
+          32,
+          2
+        ]
+      ]
+    },
+    "domimg": {
+      "base": [
+        [
+          14,
+          5
+        ]
+      ],
+      "domain": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    "mac": {
+      "rd": [
+        [
+          19,
+          5
+        ]
+      ],
+      "rs1": [
+        [
+          14,
+          5
+        ]
+      ],
+      "rs2": [
+        [
+          9,
+          5
+        ]
+      ],
+      "rs3": [
+        [
+          4,
+          5
+        ]
+      ]
+    },
+    "clmul": {
+      "rd": [
+        [
+          19,
+          5
+        ]
+      ],
+      "rs1": [
+        [
+          14,
+          5
+        ]
+      ],
+      "rs2": [
+        [
+          9,
+          5
+        ]
+      ]
+    },
+    "csinc": {
+      "rd": [
+        [
+          19,
+          5
+        ]
+      ],
+      "rs1": [
+        [
+          14,
+          5
+        ]
+      ],
+      "rs2": [
+        [
+          9,
+          5
+        ]
+      ],
+      "ps": [
+        [
+          0,
+          3
+        ]
+      ]
+    },
+    "minmax": {
+      "rd": [
+        [
+          19,
+          5
+        ]
+      ],
+      "rs1": [
+        [
+          14,
+          5
+        ]
+      ],
+      "rs2": [
+        [
+          9,
+          5
+        ]
+      ]
+    },
+    "pair": {
+      "ps": [
+        [
+          21,
+          3
+        ]
+      ],
+      "n": [
+        [
+          16,
+          4
+        ]
+      ],
+      "base": [
+        [
+          11,
+          5
+        ]
+      ],
+      "offset:s": [
+        [
+          0,
+          11
+        ]
+      ]
+    },
+    "waveballot": {
+      "ps": [
+        [
+          21,
+          3
+        ]
+      ],
+      "rd": [
+        [
+          16,
+          5
+        ]
+      ]
+    },
+    "vpopcntlt": {
+      "ps": [
+        [
+          21,
+          3
+        ]
+      ],
+      "vd": [
+        [
+          16,
+          5
+        ]
+      ],
+      "rs1": [
+        [
+          11,
+          5
+        ]
+      ]
+    },
+    "wavescan": {
+      "ps": [
+        [
+          21,
+          3
+        ]
+      ],
+      "vd": [
+        [
+          16,
+          5
+        ]
+      ],
+      "vs1": [
+        [
+          11,
+          5
+        ]
+      ],
+      "fmt": [
+        [
+          0,
+          6
+        ]
+      ],
+      "excl": [
+        [
+          32,
+          1
+        ]
+      ]
+    },
+    "wavematch": {
+      "ps": [
+        [
+          21,
+          3
+        ]
+      ],
+      "vd": [
+        [
+          16,
+          5
+        ]
+      ],
+      "vs1": [
+        [
+          11,
+          5
+        ]
+      ],
+      "fmt": [
+        [
+          0,
+          6
+        ]
+      ],
+      "mode": [
+        [
+          32,
+          2
+        ]
+      ]
+    },
+    "vbdep": {
+      "ps": [
+        [
+          21,
+          3
+        ]
+      ],
+      "vd": [
+        [
+          16,
+          5
+        ]
+      ],
+      "vs1": [
+        [
+          11,
+          5
+        ]
+      ],
+      "vs2": [
+        [
+          6,
+          5
+        ]
+      ],
+      "fmt": [
+        [
+          0,
+          6
+        ]
+      ],
+      "vs3": [
+        [
+          32,
+          5
+        ]
+      ],
+      "mode": [
+        [
+          37,
+          2
+        ]
+      ]
+    },
+    "esc_vbin": {
+      "ps": [
+        [
+          21,
+          3
+        ]
+      ],
+      "vd": [
+        [
+          16,
+          5
+        ]
+      ],
+      "vs1": [
+        [
+          11,
+          5
+        ]
+      ],
+      "vs2": [
+        [
+          6,
+          5
+        ]
+      ],
+      "fmt": [
+        [
+          0,
+          6
+        ]
+      ]
+    },
+    "esc_vcmp": {
+      "ps": [
+        [
+          21,
+          3
+        ]
+      ],
+      "pd": [
+        [
+          16,
+          3
+        ]
+      ],
+      "vs1": [
+        [
+          11,
+          5
+        ]
+      ],
+      "vs2": [
+        [
+          6,
+          5
+        ]
+      ],
+      "fmt": [
+        [
+          0,
+          6
+        ]
+      ]
+    },
+    "esc_shfl_rot": {
+      "ps": [
+        [
+          21,
+          3
+        ]
+      ],
+      "vd": [
+        [
+          16,
+          5
+        ]
+      ],
+      "vs1": [
+        [
+          11,
+          5
+        ]
+      ],
+      "fmt": [
+        [
+          0,
+          6
+        ]
+      ],
+      "cluster_size": [
+        [
+          32,
+          6
+        ]
+      ],
+      "delta": [
+        [
+          38,
+          5
+        ]
+      ]
+    },
+    "esc_vunary": {
+      "ps": [
+        [
+          21,
+          3
+        ]
+      ],
+      "vd": [
+        [
+          16,
+          5
+        ]
+      ],
+      "vs1": [
+        [
+          11,
+          5
+        ]
+      ],
+      "fmt": [
+        [
+          0,
+          6
+        ]
+      ]
+    },
+    "esc_vld_d": {
+      "ps": [
+        [
+          21,
+          3
+        ]
+      ],
+      "vd": [
+        [
+          16,
+          5
+        ]
+      ],
+      "vs1": [
+        [
+          11,
+          5
+        ]
+      ],
+      "vs2": [
+        [
+          6,
+          5
+        ]
+      ],
+      "fmt": [
+        [
+          0,
+          6
+        ]
+      ],
+      "desc": [
+        [
+          37,
+          3
+        ]
+      ]
+    },
+    "esc_vst_d": {
+      "ps": [
+        [
+          21,
+          3
+        ]
+      ],
+      "vs1": [
+        [
+          11,
+          5
+        ]
+      ],
+      "vs2": [
+        [
+          6,
+          5
+        ]
+      ],
+      "fmt": [
+        [
+          0,
+          6
+        ]
+      ],
+      "vs3": [
+        [
+          32,
+          5
+        ]
+      ],
+      "desc": [
+        [
+          37,
+          3
+        ]
+      ]
+    },
+    "esc_vamo_d": {
+      "ps": [
+        [
+          21,
+          3
+        ]
+      ],
+      "vd": [
+        [
+          16,
+          5
+        ]
+      ],
+      "vs1": [
+        [
+          11,
+          5
+        ]
+      ],
+      "vs2": [
+        [
+          6,
+          5
+        ]
+      ],
+      "fmt": [
+        [
+          0,
+          6
+        ]
+      ],
+      "vs3": [
+        [
+          32,
+          5
+        ]
+      ],
+      "desc": [
+        [
+          37,
+          3
+        ]
+      ],
+      "amo_op": [
+        [
+          40,
+          3
+        ]
+      ]
+    }
+  },
+  "selector_bits": {
+    "default": [
+      4,
+      5
+    ],
+    "idx": [
+      0,
+      4
+    ],
+    "mac": [
+      0,
+      4
+    ],
+    "clmul": [
+      0,
+      4
+    ],
+    "csinc": [
+      4,
+      5
+    ],
+    "minmax": [
+      4,
+      5
+    ],
+    "pair": [
+      20,
+      1
+    ],
+    "waveballot": [
+      56,
+      6
+    ],
+    "vpopcntlt": [
+      56,
+      6
+    ],
+    "wavescan": [
+      56,
+      6
+    ],
+    "wavematch": [
+      56,
+      6
+    ],
+    "vbdep": [
+      56,
+      6
+    ],
+    "esc_vbin": [
+      56,
+      6
+    ],
+    "esc_vcmp": [
+      56,
+      6
+    ],
+    "esc_shfl_rot": [
+      56,
+      6
+    ],
+    "esc_vunary": [
+      56,
+      6
+    ],
+    "esc_vld_d": [
+      56,
+      6
+    ],
+    "esc_vst_d": [
+      56,
+      6
+    ],
+    "esc_vamo_d": [
+      56,
+      6
+    ]
+  },
+  "row_columns": [
+    "mnemonic",
+    "class",
+    "opcode",
+    "selector_or_null",
+    "layout"
+  ],
+  "instructions": [
+    [
+      "NOP",
+      0,
+      0,
+      null,
+      "none"
+    ],
+    [
+      "ADD",
+      0,
+      1,
+      0,
+      "rrr"
+    ],
+    [
+      "SUB",
+      0,
+      1,
+      1,
+      "rrr"
+    ],
+    [
+      "MUL",
+      0,
+      1,
+      2,
+      "rrr"
+    ],
+    [
+      "MULH",
+      0,
+      1,
+      3,
+      "rrr"
+    ],
+    [
+      "DIV",
+      0,
+      1,
+      4,
+      "rrr"
+    ],
+    [
+      "REM",
+      0,
+      1,
+      5,
+      "rrr"
+    ],
+    [
+      "AND",
+      0,
+      1,
+      6,
+      "rrr"
+    ],
+    [
+      "OR",
+      0,
+      1,
+      7,
+      "rrr"
+    ],
+    [
+      "XOR",
+      0,
+      1,
+      8,
+      "rrr"
+    ],
+    [
+      "SHL",
+      0,
+      1,
+      9,
+      "rrr"
+    ],
+    [
+      "SHR",
+      0,
+      1,
+      10,
+      "rrr"
+    ],
+    [
+      "SAR",
+      0,
+      1,
+      11,
+      "rrr"
+    ],
+    [
+      "CLZ",
+      0,
+      1,
+      12,
+      "rr"
+    ],
+    [
+      "CTZ",
+      0,
+      1,
+      13,
+      "rr"
+    ],
+    [
+      "POPCNT",
+      0,
+      1,
+      14,
+      "rr"
+    ],
+    [
+      "BDEP",
+      0,
+      1,
+      15,
+      "rrr"
+    ],
+    [
+      "BEXT",
+      0,
+      1,
+      16,
+      "rrr"
+    ],
+    [
+      "CMP.EQ",
+      0,
+      2,
+      0,
+      "cmp"
+    ],
+    [
+      "CMP.NE",
+      0,
+      2,
+      1,
+      "cmp"
+    ],
+    [
+      "CMP.LT",
+      0,
+      2,
+      2,
+      "cmp"
+    ],
+    [
+      "CMP.LE",
+      0,
+      2,
+      3,
+      "cmp"
+    ],
+    [
+      "CMP.LTU",
+      0,
+      2,
+      4,
+      "cmp"
+    ],
+    [
+      "CMP.LEU",
+      0,
+      2,
+      5,
+      "cmp"
+    ],
+    [
+      "PAND",
+      0,
+      3,
+      0,
+      "pb"
+    ],
+    [
+      "POR",
+      0,
+      3,
+      1,
+      "pb"
+    ],
+    [
+      "PXOR",
+      0,
+      3,
+      2,
+      "pb"
+    ],
+    [
+      "PNOT",
+      0,
+      3,
+      3,
+      "pn"
+    ],
+    [
+      "SEL",
+      0,
+      4,
+      null,
+      "sel"
+    ],
+    [
+      "PMASK",
+      0,
+      5,
+      null,
+      "pmask"
+    ],
+    [
+      "ECALL",
+      0,
+      6,
+      0,
+      "none"
+    ],
+    [
+      "ERET",
+      0,
+      6,
+      1,
+      "none"
+    ],
+    [
+      "ADDI",
+      1,
+      1,
+      null,
+      "imm"
+    ],
+    [
+      "SYS.INFO",
+      1,
+      7,
+      null,
+      "info"
+    ],
+    [
+      "CSRRW",
+      1,
+      8,
+      null,
+      "csr"
+    ],
+    [
+      "BR",
+      2,
+      9,
+      null,
+      "branch"
+    ],
+    [
+      "CALL",
+      2,
+      10,
+      null,
+      "call"
+    ],
+    [
+      "RET",
+      2,
+      11,
+      null,
+      "none"
+    ],
+    [
+      "JMP",
+      2,
+      12,
+      null,
+      "jumpreg"
+    ],
+    [
+      "LD.B",
+      2,
+      16,
+      null,
+      "mem"
+    ],
+    [
+      "LD.H",
+      2,
+      17,
+      null,
+      "mem"
+    ],
+    [
+      "LD.W",
+      2,
+      18,
+      null,
+      "mem"
+    ],
+    [
+      "LD.D",
+      2,
+      19,
+      null,
+      "mem"
+    ],
+    [
+      "LD.BU",
+      2,
+      20,
+      null,
+      "mem"
+    ],
+    [
+      "LD.HU",
+      2,
+      21,
+      null,
+      "mem"
+    ],
+    [
+      "LD.WU",
+      2,
+      22,
+      null,
+      "mem"
+    ],
+    [
+      "ST.B",
+      2,
+      23,
+      null,
+      "mem"
+    ],
+    [
+      "ST.H",
+      2,
+      24,
+      null,
+      "mem"
+    ],
+    [
+      "ST.W",
+      2,
+      25,
+      null,
+      "mem"
+    ],
+    [
+      "ST.D",
+      2,
+      26,
+      null,
+      "mem"
+    ],
+    [
+      "LDX.B",
+      2,
+      15,
+      0,
+      "idx"
+    ],
+    [
+      "LDX.H",
+      2,
+      15,
+      1,
+      "idx"
+    ],
+    [
+      "LDX.W",
+      2,
+      15,
+      2,
+      "idx"
+    ],
+    [
+      "LDX.D",
+      2,
+      15,
+      3,
+      "idx"
+    ],
+    [
+      "LDX.BU",
+      2,
+      15,
+      4,
+      "idx"
+    ],
+    [
+      "LDX.HU",
+      2,
+      15,
+      5,
+      "idx"
+    ],
+    [
+      "LDX.WU",
+      2,
+      15,
+      6,
+      "idx"
+    ],
+    [
+      "STX.B",
+      2,
+      15,
+      7,
+      "idx"
+    ],
+    [
+      "STX.H",
+      2,
+      15,
+      8,
+      "idx"
+    ],
+    [
+      "STX.W",
+      2,
+      15,
+      9,
+      "idx"
+    ],
+    [
+      "STX.D",
+      2,
+      15,
+      10,
+      "idx"
+    ],
+    [
+      "ADDI.X",
+      3,
+      1,
+      null,
+      "long"
+    ],
+    [
+      "LI.X",
+      3,
+      2,
+      null,
+      "li"
+    ],
+    [
+      "BR.X",
+      3,
+      9,
+      null,
+      "longbranch"
+    ],
+    [
+      "CALL.X",
+      3,
+      10,
+      null,
+      "longcall"
+    ],
+    [
+      "AMO.ADD",
+      3,
+      16,
+      null,
+      "am"
+    ],
+    [
+      "AMO.CAS",
+      3,
+      17,
+      null,
+      "cas"
+    ],
+    [
+      "AMO.EXCH",
+      3,
+      18,
+      null,
+      "am"
+    ],
+    [
+      "FENCE",
+      3,
+      19,
+      null,
+      "fence"
+    ],
+    [
+      "FENCE.I",
+      0,
+      20,
+      null,
+      "none"
+    ],
+    [
+      "CBO.CLEAN",
+      0,
+      21,
+      null,
+      "cbo"
+    ],
+    [
+      "CBO.INV",
+      0,
+      22,
+      null,
+      "cbo"
+    ],
+    [
+      "CBO.FLUSH",
+      0,
+      23,
+      null,
+      "cbo"
+    ],
+    [
+      "CBO.ZERO",
+      0,
+      24,
+      null,
+      "cbo"
+    ],
+    [
+      "DOM.SAVE",
+      0,
+      27,
+      null,
+      "domimg"
+    ],
+    [
+      "DOM.RESTORE",
+      0,
+      28,
+      null,
+      "domimg"
+    ]
+  ],
+  "constraints": {
+    "seq_cst_scope": "SYS (4)",
+    "dma_endpoint": "wg=0 requires local=0; wg=1 requires tile=0",
+    "pmask": {
+      "unused_inversion_bits": "zero above count_minus_one + 1"
+    },
+    "order": {
+      "0": "RLX",
+      "1": "ACQ",
+      "2": "REL",
+      "3": "ACQ_REL",
+      "4": "SEQ_CST"
+    },
+    "scope": {
+      "0": "THREAD",
+      "1": "WAVE",
+      "2": "WG",
+      "3": "DEV",
+      "4": "SYS"
+    },
+    "format_trap": "ILLEGAL_FMT after packet, mask and profile checks"
+  },
+  "profile_additions": {
+    "TILE": [
+      [
+        "DMA.QUIESCE",
+        0,
+        25,
+        null,
+        "none"
+      ],
+      [
+        "TLOAD.2D",
+        3,
+        28,
+        null,
+        "dma"
+      ],
+      [
+        "TSTORE.2D",
+        3,
+        29,
+        null,
+        "dma"
+      ],
+      [
+        "BWAIT",
+        3,
+        30,
+        null,
+        "wait"
+      ],
+      [
+        "DSET",
+        3,
+        31,
+        null,
+        "dset"
+      ],
+      [
+        "TZERO",
+        3,
+        48,
+        null,
+        "td"
+      ],
+      [
+        "TMMA",
+        3,
+        49,
+        null,
+        "mma"
+      ],
+      [
+        "TMMA.MX",
+        3,
+        50,
+        null,
+        "mma4"
+      ],
+      [
+        "TMMA.SP24",
+        3,
+        51,
+        null,
+        "mma4"
+      ],
+      [
+        "TCVT",
+        3,
+        52,
+        null,
+        "tcvt"
+      ],
+      [
+        "TCVT.SR",
+        3,
+        53,
+        null,
+        "tcvt"
+      ]
+    ],
+    "IC_RANGE": [
+      [
+        "IC.INV",
+        0,
+        26,
+        null,
+        "icinv"
+      ]
+    ],
+    "LANE": [
+      [
+        "SETVL",
+        1,
+        32,
+        null,
+        "setvl"
+      ],
+      [
+        "PSET.LO",
+        0,
+        33,
+        null,
+        "pl"
+      ],
+      [
+        "VADD",
+        0,
+        32,
+        0,
+        "vrr"
+      ],
+      [
+        "VSUB",
+        0,
+        32,
+        1,
+        "vrr"
+      ],
+      [
+        "VMUL",
+        0,
+        32,
+        2,
+        "vrr"
+      ],
+      [
+        "FADD.S",
+        0,
+        32,
+        3,
+        "vrr"
+      ],
+      [
+        "FSUB.S",
+        0,
+        32,
+        4,
+        "vrr"
+      ],
+      [
+        "FMUL.S",
+        0,
+        32,
+        5,
+        "vrr"
+      ],
+      [
+        "VFMA",
+        3,
+        32,
+        null,
+        "vext"
+      ],
+      [
+        "VLD",
+        3,
+        33,
+        null,
+        "vld"
+      ],
+      [
+        "WAVE.BRANCH",
+        3,
+        34,
+        null,
+        "wave"
+      ],
+      [
+        "WAVE.JOIN",
+        3,
+        35,
+        null,
+        "none"
+      ],
+      [
+        "WAVE.REDUCE.ADD",
+        3,
+        36,
+        null,
+        "red"
+      ],
+      [
+        "WAVE.REDUCE.OADD",
+        3,
+        37,
+        null,
+        "red"
+      ],
+      [
+        "WAVE.REDUCE.MIN",
+        3,
+        39,
+        null,
+        "red"
+      ],
+      [
+        "WAVE.REDUCE.MAX",
+        3,
+        40,
+        null,
+        "red"
+      ],
+      [
+        "WAVE.REDUCE.AND",
+        3,
+        41,
+        null,
+        "red"
+      ],
+      [
+        "WAVE.REDUCE.OR",
+        3,
+        42,
+        null,
+        "red"
+      ],
+      [
+        "WAVE.SHFL",
+        3,
+        38,
+        null,
+        "shuffle"
+      ]
+    ],
+    "GFX_PROVISIONAL": [
+      [
+        "TEX.SAMPLE",
+        3,
+        44,
+        null,
+        "tex"
+      ],
+      [
+        "BARY.INTERP",
+        3,
+        45,
+        null,
+        "vpred"
+      ],
+      [
+        "RAY.AABB",
+        3,
+        46,
+        null,
+        "raybox"
+      ],
+      [
+        "RAY.TRI",
+        3,
+        47,
+        null,
+        "raytri"
+      ]
+    ],
+    "BASE_PERF": [
+      [
+        "MADD",
+        0,
+        56,
+        0,
+        "mac"
+      ],
+      [
+        "MSUB",
+        0,
+        56,
+        1,
+        "mac"
+      ],
+      [
+        "CLMUL",
+        0,
+        56,
+        2,
+        "clmul"
+      ],
+      [
+        "CLMULH",
+        0,
+        56,
+        3,
+        "clmul"
+      ],
+      [
+        "CSINC",
+        0,
+        57,
+        0,
+        "csinc"
+      ],
+      [
+        "MIN",
+        0,
+        57,
+        1,
+        "minmax"
+      ],
+      [
+        "MAX",
+        0,
+        57,
+        2,
+        "minmax"
+      ],
+      [
+        "MINU",
+        0,
+        57,
+        3,
+        "minmax"
+      ],
+      [
+        "MAXU",
+        0,
+        57,
+        4,
+        "minmax"
+      ],
+      [
+        "CMP.EQ.AND",
+        0,
+        58,
+        0,
+        "cmp"
+      ],
+      [
+        "CMP.NE.AND",
+        0,
+        58,
+        1,
+        "cmp"
+      ],
+      [
+        "CMP.LT.AND",
+        0,
+        58,
+        2,
+        "cmp"
+      ],
+      [
+        "CMP.LE.AND",
+        0,
+        58,
+        3,
+        "cmp"
+      ],
+      [
+        "CMP.LTU.AND",
+        0,
+        58,
+        4,
+        "cmp"
+      ],
+      [
+        "CMP.LEU.AND",
+        0,
+        58,
+        5,
+        "cmp"
+      ],
+      [
+        "CMP.EQ.OR",
+        0,
+        58,
+        8,
+        "cmp"
+      ],
+      [
+        "CMP.NE.OR",
+        0,
+        58,
+        9,
+        "cmp"
+      ],
+      [
+        "CMP.LT.OR",
+        0,
+        58,
+        10,
+        "cmp"
+      ],
+      [
+        "CMP.LE.OR",
+        0,
+        58,
+        11,
+        "cmp"
+      ],
+      [
+        "CMP.LTU.OR",
+        0,
+        58,
+        12,
+        "cmp"
+      ],
+      [
+        "CMP.LEU.OR",
+        0,
+        58,
+        13,
+        "cmp"
+      ],
+      [
+        "LDP.D",
+        2,
+        56,
+        0,
+        "pair"
+      ],
+      [
+        "STP.D",
+        2,
+        56,
+        1,
+        "pair"
+      ]
+    ],
+    "LANE_COMPUTE": [
+      [
+        "WAVE.BALLOT",
+        3,
+        59,
+        5,
+        "waveballot"
+      ],
+      [
+        "VPOPCNT_LT",
+        3,
+        59,
+        6,
+        "vpopcntlt"
+      ],
+      [
+        "WAVE.SCAN.ADD",
+        3,
+        59,
+        7,
+        "wavescan"
+      ],
+      [
+        "WAVE.MATCH",
+        3,
+        59,
+        8,
+        "wavematch"
+      ],
+      [
+        "VBDEP",
+        3,
+        59,
+        9,
+        "vbdep"
+      ],
+      [
+        "VMIN",
+        3,
+        59,
+        10,
+        "esc_vbin"
+      ],
+      [
+        "VMAX",
+        3,
+        59,
+        11,
+        "esc_vbin"
+      ],
+      [
+        "VCMP.EQ",
+        3,
+        59,
+        12,
+        "esc_vcmp"
+      ],
+      [
+        "VCMP.NE",
+        3,
+        59,
+        13,
+        "esc_vcmp"
+      ],
+      [
+        "VCMP.LT",
+        3,
+        59,
+        14,
+        "esc_vcmp"
+      ],
+      [
+        "VCMP.LE",
+        3,
+        59,
+        15,
+        "esc_vcmp"
+      ],
+      [
+        "VSEL",
+        3,
+        59,
+        16,
+        "esc_vbin"
+      ],
+      [
+        "VAND",
+        3,
+        59,
+        17,
+        "esc_vbin"
+      ],
+      [
+        "VOR",
+        3,
+        59,
+        18,
+        "esc_vbin"
+      ],
+      [
+        "VXOR",
+        3,
+        59,
+        19,
+        "esc_vbin"
+      ],
+      [
+        "WAVE.SHFL.ROT",
+        3,
+        59,
+        20,
+        "esc_shfl_rot"
+      ],
+      [
+        "VRSQRT",
+        3,
+        59,
+        21,
+        "esc_vunary"
+      ],
+      [
+        "VEXP2",
+        3,
+        59,
+        22,
+        "esc_vunary"
+      ],
+      [
+        "VLOG2",
+        3,
+        59,
+        23,
+        "esc_vunary"
+      ],
+      [
+        "VLD.D",
+        3,
+        59,
+        24,
+        "esc_vld_d"
+      ],
+      [
+        "VST.D",
+        3,
+        59,
+        25,
+        "esc_vst_d"
+      ],
+      [
+        "VAMO.D",
+        3,
+        59,
+        26,
+        "esc_vamo_d"
+      ]
+    ]
+  },
+  "csrs": {
+    "MCTL": {
+      "address": 256,
+      "bits": {
+        "TSO": 0,
+        "TBI": 1,
+        "CBO_INV_UPGRADE": 2
+      }
+    },
+    "CSR_TRAP_PC": {
+      "address": 257
+    },
+    "CSR_TRAP_PMASK": {
+      "address": 258
+    },
+    "CSR_TRAP_INST": {
+      "address": 259
+    },
+    "CSR_TRAP_META": {
+      "address": 260
+    },
+    "CSR_TRAP_ADDR": {
+      "address": 261
+    },
+    "CSR_TRAP_STATUS": {
+      "address": 262
+    },
+    "MSTATUS": {
+      "address": 263
+    },
+    "STVEC": {
+      "address": 264
+    },
+    "CSR_SR_STATE": {
+      "address": 265
+    },
+    "CSR_DMA_FAULT_SELECT": {
+      "address": 266
+    },
+    "CSR_DMA_FAULT_ADDR": {
+      "address": 267
+    },
+    "CSR_DMA_FAULT_CAUSE": {
+      "address": 268
+    },
+    "CSR_DMA_FAULT_ACK": {
+      "address": 269
+    }
+  },
+  "fmt_registry": [
+    "FP64",
+    "FP32",
+    "FP16",
+    "BF16",
+    "INT64",
+    "INT32",
+    "INT16",
+    "INT8",
+    "UINT64",
+    "UINT32",
+    "UINT16",
+    "UINT8",
+    "FP8_E4M3",
+    "FP8_E5M2",
+    "RFSA",
+    "RFSA",
+    "MXFP8_E4M3",
+    "MXFP8_E5M2",
+    "MXFP6_E3M2",
+    "MXFP6_E2M3",
+    "MXFP4_E2M1",
+    "MXINT8",
+    "RFSA",
+    "RFSA",
+    "UNORM8",
+    "SNORM8",
+    "UNORM16",
+    "SNORM16",
+    "RGB10A2",
+    "RFSA",
+    "RFSA",
+    "RFSA",
+    "RFSA",
+    "RFSA",
+    "RFSA",
+    "RFSA",
+    "RFSA",
+    "RFSA",
+    "RFSA",
+    "RFSA",
+    "RFSA",
+    "RFSA",
+    "RFSA",
+    "RFSA",
+    "RFSA",
+    "RFSA",
+    "RFSA",
+    "RFSA",
+    "RFSA",
+    "RFSA",
+    "RFSA",
+    "RFSA",
+    "RFSA",
+    "RFSA",
+    "RFSA",
+    "RFSA",
+    "RFSA",
+    "RFSA",
+    "RFSA",
+    "RFSA",
+    "RFSA",
+    "RFSA",
+    "RFSA",
+    "RFSA"
+  ],
+  "descriptor": {
+    "base": [
+      0,
+      64
+    ],
+    "fmt": [
+      64,
+      6
+    ],
+    "dim": [
+      70,
+      2
+    ],
+    "mem_policy": [
+      72,
+      3
+    ],
+    "oob": [
+      75,
+      3
+    ],
+    "width_minus_one": [
+      78,
+      16
+    ],
+    "height_minus_one": [
+      94,
+      16
+    ],
+    "stride_minus_one": [
+      110,
+      18
+    ]
+  },
+  "provisional": [
+    "GFX",
+    "TLOAD.3D",
+    "TSTORE.3D",
+    "VRSQRT",
+    "VEXP2",
+    "VLOG2",
+    "VSIN",
+    "VCOS",
+    "DMA_MX_PACKED",
+    "VLD.D",
+    "VST.D",
+    "VAMO.D"
+  ],
+  "sys_info": {
+    "ABI_VERSION": 0,
+    "PROFILE_BITS": 1,
+    "VLEN": 2,
+    "TLEN": 3,
+    "CACHE_LINE_BYTES": 4,
+    "WG_SRAM_BYTES": 5,
+    "PREFERRED_TILE_ALIGNMENT_BYTES": 6,
+    "FMT_MASK": 7,
+    "VENDOR_ID": 8,
+    "WAVE_STACK_DEPTH": 9,
+    "XSAVE_LANE_BYTES": 10,
+    "XSAVE_TILE_BYTES": 11,
+    "XSAVE_BASE_BYTES": 12
+  }
+}

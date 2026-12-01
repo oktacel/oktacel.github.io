@@ -1,0 +1,409 @@
+{
+  "default_image": "docker.io/hpretl/iic-osic-tools:latest",
+  "default_pdk_root": "/foss/pdks",
+  "sweep_profiles": [
+    "gf180-3v3",
+    "sg13g2",
+    "sg13cmos5l",
+    "ics55"
+  ],
+  "profiles": {
+    "gf180-5v": {
+      "aliases": ["gf180mcuD", "gf180", "gf180mcu"],
+      "vendor": "GlobalFoundries",
+      "pdk": "gf180mcuD",
+      "scl": "gf180mcu_fd_sc_mcu7t5v0",
+      "allowed_scls": [
+        "gf180mcu_fd_sc_mcu7t5v0",
+        "gf180mcu_fd_sc_mcu9t5v0",
+        "gf180mcu_as_sc_mcu7t3v3"
+      ],
+      "node_nm": 180,
+      "core_voltage_v": 5.0,
+      "tracks": 7,
+      "manufacturing_grid_um": 0.005,
+      "rcx_extracted": true,
+      "slow_corner": "ss_125C_4v50",
+      "description": "GlobalFoundries 180nm MCU (gf180mcuD) 5.0V 7-track foundry standard cells",
+      "overlay": "asic/pdks/gf180mcuD.json",
+      "use_spice_userinit": true,
+      "has_magic": true,
+      "extra_env": {
+        "GF_PDK_OPTION": "D"
+      },
+      "sak_pdk_args": ["gf180mcuD", "gf180mcu_fd_sc_mcu7t5v0"],
+      "signoff": {
+        "drc": "magic+klayout",
+        "lvs": "netgen",
+        "foundry_signoff": false,
+        "caveat": "Open-source gf180mcuD macro flow (5V 7T); tapeout requires foundry signoff checks and top-level padring."
+      },
+      "chip_integration": {
+        "default_pad_library": "gf180mcu_fd_io",
+        "pad_libraries": {
+          "gf180mcu_fd_io": {
+            "description": "Foundry 5V I/O pad library"
+          },
+          "gf180mcu_ocd_io": {
+            "description": "3.3V wafer.space open-chip-design I/O pad library with split core (vdd/vss) and IO (dvdd/dvss) rails",
+            "core_rails": ["vdd", "vss"],
+            "io_rails": ["dvdd", "dvss"]
+          }
+        },
+        "sram_macros": {
+          "gf180mcu_ocd_ip_sram": {
+            "sizes": ["64x8", "256x8", "512x8", "1024x8"],
+            "caveat": "Verilog models still carry unrevised gf180mcu_fd_ip_sram timing.",
+            "macro_views": {
+              "gf180mcu_ocd_ip_sram__sram64x8m8wm1": {
+                "lef": ["$PDK_ROOT/gf180mcuD/libs.ref/gf180mcu_ocd_ip_sram/lef/gf180mcu_ocd_ip_sram__sram64x8m8wm1.lef"],
+                "gds": ["$PDK_ROOT/gf180mcuD/libs.ref/gf180mcu_ocd_ip_sram/gds/gf180mcu_ocd_ip_sram__sram64x8m8wm1.gds"],
+                "vh": ["$PDK_ROOT/gf180mcuD/libs.ref/gf180mcu_ocd_ip_sram/verilog/gf180mcu_ocd_ip_sram__sram64x8m8wm1__blackbox.v"]
+              },
+              "gf180mcu_ocd_ip_sram__sram256x8m8wm1": {
+                "lef": ["$PDK_ROOT/gf180mcuD/libs.ref/gf180mcu_ocd_ip_sram/lef/gf180mcu_ocd_ip_sram__sram256x8m8wm1.lef"],
+                "gds": ["$PDK_ROOT/gf180mcuD/libs.ref/gf180mcu_ocd_ip_sram/gds/gf180mcu_ocd_ip_sram__sram256x8m8wm1.gds"],
+                "vh": ["$PDK_ROOT/gf180mcuD/libs.ref/gf180mcu_ocd_ip_sram/verilog/gf180mcu_ocd_ip_sram__sram256x8m8wm1__blackbox.v"]
+              }
+            }
+          }
+        }
+      }
+    },
+    "gf180-5v-9t": {
+      "aliases": ["gf180mcuD-9t", "gf180-9t"],
+      "vendor": "GlobalFoundries",
+      "pdk": "gf180mcuD",
+      "scl": "gf180mcu_fd_sc_mcu9t5v0",
+      "allowed_scls": [
+        "gf180mcu_fd_sc_mcu7t5v0",
+        "gf180mcu_fd_sc_mcu9t5v0",
+        "gf180mcu_as_sc_mcu7t3v3"
+      ],
+      "node_nm": 180,
+      "core_voltage_v": 5.0,
+      "tracks": 9,
+      "manufacturing_grid_um": 0.005,
+      "rcx_extracted": true,
+      "slow_corner": "ss_125C_4v50",
+      "description": "GlobalFoundries 180nm MCU (gf180mcuD) 5.0V 9-track foundry standard cells",
+      "overlay": "asic/pdks/gf180mcuD.json",
+      "use_spice_userinit": true,
+      "has_magic": true,
+      "extra_env": {
+        "GF_PDK_OPTION": "D"
+      },
+      "sak_pdk_args": ["gf180mcuD", "gf180mcu_fd_sc_mcu9t5v0"],
+      "signoff": {
+        "drc": "magic+klayout",
+        "lvs": "netgen",
+        "foundry_signoff": false,
+        "caveat": "Open-source gf180mcuD macro flow (5V 9T); tapeout requires foundry signoff checks and top-level padring."
+      },
+      "chip_integration": {
+        "default_pad_library": "gf180mcu_fd_io",
+        "pad_libraries": {
+          "gf180mcu_fd_io": {
+            "description": "Foundry 5V I/O pad library"
+          },
+          "gf180mcu_ocd_io": {
+            "description": "3.3V wafer.space open-chip-design I/O pad library with split core (vdd/vss) and IO (dvdd/dvss) rails",
+            "core_rails": ["vdd", "vss"],
+            "io_rails": ["dvdd", "dvss"]
+          }
+        },
+        "sram_macros": {
+          "gf180mcu_ocd_ip_sram": {
+            "sizes": ["64x8", "256x8", "512x8", "1024x8"],
+            "caveat": "Verilog models still carry unrevised gf180mcu_fd_ip_sram timing.",
+            "macro_views": {
+              "gf180mcu_ocd_ip_sram__sram64x8m8wm1": {
+                "lef": ["$PDK_ROOT/gf180mcuD/libs.ref/gf180mcu_ocd_ip_sram/lef/gf180mcu_ocd_ip_sram__sram64x8m8wm1.lef"],
+                "gds": ["$PDK_ROOT/gf180mcuD/libs.ref/gf180mcu_ocd_ip_sram/gds/gf180mcu_ocd_ip_sram__sram64x8m8wm1.gds"],
+                "vh": ["$PDK_ROOT/gf180mcuD/libs.ref/gf180mcu_ocd_ip_sram/verilog/gf180mcu_ocd_ip_sram__sram64x8m8wm1__blackbox.v"]
+              },
+              "gf180mcu_ocd_ip_sram__sram256x8m8wm1": {
+                "lef": ["$PDK_ROOT/gf180mcuD/libs.ref/gf180mcu_ocd_ip_sram/lef/gf180mcu_ocd_ip_sram__sram256x8m8wm1.lef"],
+                "gds": ["$PDK_ROOT/gf180mcuD/libs.ref/gf180mcu_ocd_ip_sram/gds/gf180mcu_ocd_ip_sram__sram256x8m8wm1.gds"],
+                "vh": ["$PDK_ROOT/gf180mcuD/libs.ref/gf180mcu_ocd_ip_sram/verilog/gf180mcu_ocd_ip_sram__sram256x8m8wm1__blackbox.v"]
+              }
+            }
+          }
+        }
+      }
+    },
+    "gf180-3v3": {
+      "aliases": ["gf180mcuD-3v3", "gf180-avalon"],
+      "vendor": "GlobalFoundries / Avalon",
+      "pdk": "gf180mcuD",
+      "scl": "gf180mcu_as_sc_mcu7t3v3",
+      "allowed_scls": [
+        "gf180mcu_fd_sc_mcu7t5v0",
+        "gf180mcu_fd_sc_mcu9t5v0",
+        "gf180mcu_as_sc_mcu7t3v3"
+      ],
+      "node_nm": 180,
+      "core_voltage_v": 3.3,
+      "tracks": 7,
+      "manufacturing_grid_um": 0.005,
+      "rcx_extracted": true,
+      "slow_corner": "ss_125C_3v00",
+      "corners": ["tt_025C_3v30", "ss_125C_3v00", "ff_n40C_3v60"],
+      "description": "GlobalFoundries 180nm MCU (gf180mcuD) Avalon 3.3V 7-track standard cells",
+      "overlay": "asic/pdks/gf180-3v3.json",
+      "use_spice_userinit": true,
+      "has_magic": true,
+      "extra_env": {
+        "GF_PDK_OPTION": "D"
+      },
+      "sak_pdk_args": ["gf180mcuD", "gf180mcu_as_sc_mcu7t3v3"],
+      "signoff": {
+        "drc": "magic+klayout",
+        "lvs": "netgen",
+        "foundry_signoff": false,
+        "caveat": "Avalon 3.3V 7T macro flow on gf180mcuD (tt_025C_3v30/ss_125C_3v00/ff_n40C_3v60). Future 3.3V chip integration: pass --pad gf180mcu_ocd_io (split core vdd/vss vs IO dvdd/dvss); note gf180mcu_ocd_ip_sram Verilog models still carry unrevised gf180mcu_fd_ip_sram timing."
+      },
+      "chip_integration": {
+        "recommended_pad_library": "gf180mcu_ocd_io",
+        "pad_libraries": {
+          "gf180mcu_ocd_io": {
+            "description": "3.3V wafer.space open-chip-design I/O pad library with split core (vdd/vss) and IO (dvdd/dvss) rails",
+            "core_rails": ["vdd", "vss"],
+            "io_rails": ["dvdd", "dvss"]
+          }
+        },
+        "sram_macros": {
+          "gf180mcu_ocd_ip_sram": {
+            "sizes": ["64x8", "256x8", "512x8", "1024x8"],
+            "caveat": "Verilog models still carry unrevised gf180mcu_fd_ip_sram timing.",
+            "macro_views": {
+              "gf180mcu_ocd_ip_sram__sram64x8m8wm1": {
+                "lef": ["$PDK_ROOT/gf180mcuD/libs.ref/gf180mcu_ocd_ip_sram/lef/gf180mcu_ocd_ip_sram__sram64x8m8wm1.lef"],
+                "gds": ["$PDK_ROOT/gf180mcuD/libs.ref/gf180mcu_ocd_ip_sram/gds/gf180mcu_ocd_ip_sram__sram64x8m8wm1.gds"],
+                "vh": ["$PDK_ROOT/gf180mcuD/libs.ref/gf180mcu_ocd_ip_sram/verilog/gf180mcu_ocd_ip_sram__sram64x8m8wm1__blackbox.v"]
+              },
+              "gf180mcu_ocd_ip_sram__sram256x8m8wm1": {
+                "lef": ["$PDK_ROOT/gf180mcuD/libs.ref/gf180mcu_ocd_ip_sram/lef/gf180mcu_ocd_ip_sram__sram256x8m8wm1.lef"],
+                "gds": ["$PDK_ROOT/gf180mcuD/libs.ref/gf180mcu_ocd_ip_sram/gds/gf180mcu_ocd_ip_sram__sram256x8m8wm1.gds"],
+                "vh": ["$PDK_ROOT/gf180mcuD/libs.ref/gf180mcu_ocd_ip_sram/verilog/gf180mcu_ocd_ip_sram__sram256x8m8wm1__blackbox.v"]
+              }
+            }
+          }
+        }
+      }
+    },
+    "sg13g2": {
+      "aliases": ["ihp-sg13g2", "ihp130", "sg13"],
+      "vendor": "IHP Microelectronics",
+      "pdk": "ihp-sg13g2",
+      "scl": "sg13g2_stdcell",
+      "allowed_scls": [
+        "sg13g2_stdcell",
+        "sg13g2_stdcell_hv"
+      ],
+      "rejected_scls": {
+        "ez130_8t": "ETH Zurich ez130_8t ($PDK_ROOT/ihp-sg13g2/libs.ref/ez130_8t, requiring lef/ez130_sg13g2_tech.lef instead of stock sg13g2_tech.lef) has no LibreLane configuration yet and is not supported in LibreLane mode."
+      },
+      "node_nm": 130,
+      "core_voltage_v": 1.2,
+      "tracks": 9,
+      "manufacturing_grid_um": 0.005,
+      "rcx_extracted": true,
+      "slow_corner": "nom_slow_1p08V_125C",
+      "description": "IHP Microelectronics 130nm BiCMOS (ihp-sg13g2) 1.2V standard cells (7-metal stack)",
+      "overlay": "asic/pdks/ihp-sg13g2.json",
+      "use_spice_userinit": true,
+      "has_magic": false,
+      "extra_env": {},
+      "sak_pdk_args": ["ihp-sg13g2", "sg13g2_stdcell"],
+      "signoff": {
+        "drc": "klayout",
+        "lvs": "netgen",
+        "foundry_signoff": false,
+        "caveat": "Open-source IHP SG13G2 macro flow (KLayout streamout/DRC; stock sg13g2_stdcell)."
+      },
+      "chip_integration": {
+        "default_pad_library": "sg13g2_io",
+        "sram_macros": {
+          "sg13g2_sram": {
+            "notes": "Bundled under libs.ref/sg13g2_sram",
+            "macro_views": {
+              "RM_IHPSG13_1P_64x64_c2_bm_bist": {
+                "lef": ["$PDK_ROOT/ihp-sg13g2/libs.ref/sg13g2_sram/lef/RM_IHPSG13_1P_64x64_c2_bm_bist.lef"],
+                "gds": ["$PDK_ROOT/ihp-sg13g2/libs.ref/sg13g2_sram/gds/RM_IHPSG13_1P_64x64_c2_bm_bist.gds"],
+                "lib": {
+                  "*_typ_1p20V_25C": ["$PDK_ROOT/ihp-sg13g2/libs.ref/sg13g2_sram/lib/RM_IHPSG13_1P_64x64_c2_bm_bist_typ_1p20V_25C.lib.gz"],
+                  "*_slow_1p08V_125C": ["$PDK_ROOT/ihp-sg13g2/libs.ref/sg13g2_sram/lib/RM_IHPSG13_1P_64x64_c2_bm_bist_slow_1p08V_125C.lib.gz"],
+                  "*_fast_1p32V_m40C": ["$PDK_ROOT/ihp-sg13g2/libs.ref/sg13g2_sram/lib/RM_IHPSG13_1P_64x64_c2_bm_bist_fast_1p32V_m55C.lib.gz"]
+                }
+              },
+              "RM_IHPSG13_1P_256x64_c2_bm_bist": {
+                "lef": ["$PDK_ROOT/ihp-sg13g2/libs.ref/sg13g2_sram/lef/RM_IHPSG13_1P_256x64_c2_bm_bist.lef"],
+                "gds": ["$PDK_ROOT/ihp-sg13g2/libs.ref/sg13g2_sram/gds/RM_IHPSG13_1P_256x64_c2_bm_bist.gds"],
+                "lib": {
+                  "*_typ_1p20V_25C": ["$PDK_ROOT/ihp-sg13g2/libs.ref/sg13g2_sram/lib/RM_IHPSG13_1P_256x64_c2_bm_bist_typ_1p20V_25C.lib.gz"],
+                  "*_slow_1p08V_125C": ["$PDK_ROOT/ihp-sg13g2/libs.ref/sg13g2_sram/lib/RM_IHPSG13_1P_256x64_c2_bm_bist_slow_1p08V_125C.lib.gz"],
+                  "*_fast_1p32V_m40C": ["$PDK_ROOT/ihp-sg13g2/libs.ref/sg13g2_sram/lib/RM_IHPSG13_1P_256x64_c2_bm_bist_fast_1p32V_m55C.lib.gz"]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "sg13cmos5l": {
+      "aliases": ["ihp-sg13cmos5l", "cmos5l"],
+      "vendor": "IHP Microelectronics",
+      "pdk": "ihp-sg13cmos5l",
+      "scl": "sg13cmos5l_stdcell",
+      "allowed_scls": [
+        "sg13cmos5l_stdcell",
+        "sg13cmos5l_stdcell_hv"
+      ],
+      "node_nm": 130,
+      "core_voltage_v": 1.2,
+      "tracks": 9,
+      "manufacturing_grid_um": 0.005,
+      "rcx_extracted": true,
+      "slow_corner": "nom_slow_1p08V_125C",
+      "description": "IHP Microelectronics 130nm CMOS 5-metal (ihp-sg13cmos5l, M1-M4-TM1) 1.2V standard cells",
+      "overlay": "asic/pdks/ihp-sg13cmos5l.json",
+      "use_spice_userinit": true,
+      "has_magic": false,
+      "extra_env": {},
+      "sak_pdk_args": ["ihp-sg13cmos5l", "sg13cmos5l_stdcell"],
+      "signoff": {
+        "drc": "klayout",
+        "lvs": "klayout",
+        "foundry_signoff": false,
+        "caveat": "Open-source IHP SG13CMOS5L 5-metal macro flow (KLayout streamout/DRC; no Magic CMOS5L support)."
+      },
+      "chip_integration": {
+        "default_pad_library": "sg13cmos5l_io"
+      }
+    },
+    "ics55": {
+      "aliases": ["ics55-svt"],
+      "vendor": "ICsprout",
+      "pdk": "ics55",
+      "scl": "ICsprout55_SC9T_BASIC_SVT",
+      "allowed_scls": [
+        "ICsprout55_SC9T_BASIC_SVT",
+        "ICsprout55_SC9T_BASIC_HVT",
+        "ICsprout55_SC9T_BASIC_LVT"
+      ],
+      "node_nm": 55,
+      "core_voltage_v": 1.2,
+      "io_voltage_v": 2.5,
+      "tracks": 9,
+      "manufacturing_grid_um": 0.005,
+      "rcx_extracted": false,
+      "slow_corner": "ss_125C_1v08",
+      "description": "ICsprout 55nm LLULP 1P6M (ics55 v2, digital-only, 1.2V core / 2.5V IO) SVT 9-track standard cells",
+      "overlay": "asic/pdks/ics55.json",
+      "use_spice_userinit": false,
+      "has_magic": false,
+      "has_spice": false,
+      "extra_env": {},
+      "sak_pdk_args": ["ics55", "ICsprout55_SC9T_BASIC_SVT"],
+      "signoff": {
+        "drc": "klayout (ics55_klayout_drc / sak-drc -k)",
+        "lvs": "klayout digital-only (sak-lvs -k)",
+        "post_gds_drc_cmd": "sak-drc -k",
+        "post_gds_lvs_cmd": "sak-lvs -k",
+        "foundry_signoff": false,
+        "caveat": "PREVIEW PDK DISCLAIMER: ics55 (55LLULP 1P6M v2, 1.2V core / 2.5V IO, digital-only) is an education/research preview PDK; neither KLayout DRC (ics55_klayout_drc / sak-drc -k) nor digital-only KLayout LVS (sak-lvs -k) is foundry sign-off. No SPICE models, extraction rules, or Magic setup exist."
+      },
+      "chip_integration": {
+        "gpio_library": {
+          "name": "ICsprout_55LLULP1225_IO_0901",
+          "core_voltage_v": 1.2,
+          "io_voltage_v": 2.5,
+          "notes": "Recorded for future top-level padring integration."
+        }
+      }
+    },
+    "ics55-hvt": {
+      "aliases": [],
+      "vendor": "ICsprout",
+      "pdk": "ics55",
+      "scl": "ICsprout55_SC9T_BASIC_HVT",
+      "allowed_scls": [
+        "ICsprout55_SC9T_BASIC_SVT",
+        "ICsprout55_SC9T_BASIC_HVT",
+        "ICsprout55_SC9T_BASIC_LVT"
+      ],
+      "node_nm": 55,
+      "core_voltage_v": 1.2,
+      "io_voltage_v": 2.5,
+      "tracks": 9,
+      "manufacturing_grid_um": 0.005,
+      "rcx_extracted": false,
+      "slow_corner": "ss_125C_1v08",
+      "description": "ICsprout 55nm LLULP 1P6M (ics55 v2, digital-only) HVT 9-track standard cells",
+      "overlay": "asic/pdks/ics55.json",
+      "use_spice_userinit": false,
+      "has_magic": false,
+      "has_spice": false,
+      "extra_env": {},
+      "sak_pdk_args": ["ics55", "ICsprout55_SC9T_BASIC_HVT"],
+      "signoff": {
+        "drc": "klayout (ics55_klayout_drc / sak-drc -k)",
+        "lvs": "klayout digital-only (sak-lvs -k)",
+        "post_gds_drc_cmd": "sak-drc -k",
+        "post_gds_lvs_cmd": "sak-lvs -k",
+        "foundry_signoff": false,
+        "caveat": "PREVIEW PDK DISCLAIMER: ics55 (55LLULP 1P6M v2, 1.2V core / 2.5V IO, digital-only) is an education/research preview PDK; neither KLayout DRC (ics55_klayout_drc / sak-drc -k) nor digital-only KLayout LVS (sak-lvs -k) is foundry sign-off. No SPICE models, extraction rules, or Magic setup exist."
+      },
+      "chip_integration": {
+        "gpio_library": {
+          "name": "ICsprout_55LLULP1225_IO_0901",
+          "core_voltage_v": 1.2,
+          "io_voltage_v": 2.5,
+          "notes": "Recorded for future top-level padring integration."
+        }
+      }
+    },
+    "ics55-lvt": {
+      "aliases": [],
+      "vendor": "ICsprout",
+      "pdk": "ics55",
+      "scl": "ICsprout55_SC9T_BASIC_LVT",
+      "allowed_scls": [
+        "ICsprout55_SC9T_BASIC_SVT",
+        "ICsprout55_SC9T_BASIC_HVT",
+        "ICsprout55_SC9T_BASIC_LVT"
+      ],
+      "node_nm": 55,
+      "core_voltage_v": 1.2,
+      "io_voltage_v": 2.5,
+      "tracks": 9,
+      "manufacturing_grid_um": 0.005,
+      "rcx_extracted": false,
+      "slow_corner": "ss_125C_1v08",
+      "description": "ICsprout 55nm LLULP 1P6M (ics55 v2, digital-only) LVT 9-track standard cells",
+      "overlay": "asic/pdks/ics55.json",
+      "use_spice_userinit": false,
+      "has_magic": false,
+      "has_spice": false,
+      "extra_env": {},
+      "sak_pdk_args": ["ics55", "ICsprout55_SC9T_BASIC_LVT"],
+      "signoff": {
+        "drc": "klayout (ics55_klayout_drc / sak-drc -k)",
+        "lvs": "klayout digital-only (sak-lvs -k)",
+        "post_gds_drc_cmd": "sak-drc -k",
+        "post_gds_lvs_cmd": "sak-lvs -k",
+        "foundry_signoff": false,
+        "caveat": "PREVIEW PDK DISCLAIMER: ics55 (55LLULP 1P6M v2, 1.2V core / 2.5V IO, digital-only) is an education/research preview PDK; neither KLayout DRC (ics55_klayout_drc / sak-drc -k) nor digital-only KLayout LVS (sak-lvs -k) is foundry sign-off. No SPICE models, extraction rules, or Magic setup exist."
+      },
+      "chip_integration": {
+        "gpio_library": {
+          "name": "ICsprout_55LLULP1225_IO_0901",
+          "core_voltage_v": 1.2,
+          "io_voltage_v": 2.5,
+          "notes": "Recorded for future top-level padring integration."
+        }
+      }
+    }
+  }
+}
