@@ -37,6 +37,14 @@ const CATEGORY_MAP = (mnemonic, profile) => {
     if (mnemonic.startsWith('TMMA') || mnemonic.startsWith('TCVT') || mnemonic === 'TZERO') return 'Matrix & Format';
     return 'Async DMA & Tickets';
   }
+  if (profile === 'LANE_COMPUTE') {
+    if (mnemonic.startsWith('WAVE.')) return 'SIMT Wave & Reduction';
+    if (mnemonic.startsWith('VLD') || mnemonic.startsWith('VST') || mnemonic.startsWith('VAMO')) {
+      return 'Vector Memory & Atomics';
+    }
+    if (mnemonic.startsWith('VCMP.') || mnemonic === 'VSEL') return 'Vector Compare & Select';
+    return 'Vector Compute & Math';
+  }
   if (profile === 'LANE') {
     if (mnemonic.startsWith('WAVE.')) return 'SIMT Wave & Reduction';
     if (mnemonic.startsWith('F')) return 'Scalar FP (Lane 0)';
@@ -124,22 +132,44 @@ const SUMMARY_MAP = {
   'BARY.INTERP': 'Provisional GFX barycentric attribute interpolation.',
   'RAY.AABB': 'Provisional GFX hardware ray-vs-AABB bounding volume intersection.',
   'RAY.TRI': 'Provisional GFX hardware ray-vs-triangle Möller–Trumbore intersection.',
-  MADD: 'Provisional v1.2 64-bit integer multiply-add: rd = rs1 * rs2 + rs3.',
-  MSUB: 'Provisional v1.2 64-bit integer multiply-subtract: rd = rs3 - rs1 * rs2.',
-  CLMUL: 'Provisional v1.2 carry-less multiply low (CRC / AES-GCM / polynomial arithmetic).',
-  CLMULH: 'Provisional v1.2 carry-less multiply high.',
-  CSINC: 'Provisional v1.2 conditional select-increment: rd = ps ? rs1 : rs2 + 1.',
-  'LDP.D': 'Provisional v1.2 predicated 64-bit register-pair load (aligned even pair).',
-  'STP.D': 'Provisional v1.2 predicated 64-bit register-pair store (aligned even pair).',
+  MADD: 'Ratified v1.2 (BASE_PERF) 64-bit integer multiply-add: rd = rs1 * rs2 + rs3.',
+  MSUB: 'Ratified v1.2 (BASE_PERF) 64-bit integer multiply-subtract: rd = rs3 - rs1 * rs2.',
+  CLMUL: 'Ratified v1.2 (BASE_PERF) carry-less multiply low (CRC / AES-GCM / polynomial arithmetic).',
+  CLMULH: 'Ratified v1.2 (BASE_PERF) carry-less multiply high.',
+  CSINC: 'Ratified v1.2 (BASE_PERF) conditional select-increment: rd = ps ? rs1 : rs2 + 1.',
+  'LDP.D': 'Ratified v1.2 (BASE_PERF) predicated 64-bit register-pair load (aligned even pair).',
+  'STP.D': 'Ratified v1.2 (BASE_PERF) predicated 64-bit register-pair store (aligned even pair).',
+  'WAVE.BALLOT': 'LANE_COMPUTE subgroup ballot collecting per-lane predicate bits across active SIMT lanes into a bitmask.',
+  VPOPCNT_LT: 'LANE_COMPUTE exclusive prefix population count of active lanes below each lane index (for stream compaction).',
+  'WAVE.SCAN.ADD': 'LANE_COMPUTE cross-lane subgroup prefix-sum scan across active SIMT lanes.',
+  'WAVE.MATCH': 'LANE_COMPUTE subgroup value-match mask returning lanes with equal operand values.',
+  VBDEP: 'LANE_COMPUTE per-lane parallel bit deposit under lane mask.',
+  VMIN: 'LANE_COMPUTE per-lane vector minimum across active SIMT lanes.',
+  VMAX: 'LANE_COMPUTE per-lane vector maximum across active SIMT lanes.',
+  'VCMP.EQ': 'LANE_COMPUTE per-lane equality comparison producing vector/predicate mask.',
+  'VCMP.NE': 'LANE_COMPUTE per-lane inequality comparison producing vector/predicate mask.',
+  'VCMP.LT': 'LANE_COMPUTE per-lane less-than comparison producing vector/predicate mask.',
+  'VCMP.LE': 'LANE_COMPUTE per-lane less-or-equal comparison producing vector/predicate mask.',
+  VSEL: 'LANE_COMPUTE per-lane predicated vector select.',
+  VAND: 'LANE_COMPUTE per-lane bitwise AND across active lanes.',
+  VOR: 'LANE_COMPUTE per-lane bitwise OR across active lanes.',
+  VXOR: 'LANE_COMPUTE per-lane bitwise XOR across active lanes.',
+  'WAVE.SHFL.ROT': 'LANE_COMPUTE subgroup rotational cross-lane shuffle.',
+  VRSQRT: 'LANE_COMPUTE per-lane reciprocal square root approximation (1/sqrt(x)).',
+  VEXP2: 'LANE_COMPUTE per-lane base-2 exponential approximation (2^x).',
+  VLOG2: 'LANE_COMPUTE per-lane base-2 logarithm approximation (log2(x)).',
+  'VLD.D': 'LANE_COMPUTE predicated 64-bit vector lane load.',
+  'VST.D': 'LANE_COMPUTE predicated 64-bit vector lane store.',
+  'VAMO.D': 'LANE_COMPUTE scoped 64-bit vector atomic read-modify-write.',
 };
 
 function describeInsn(mnemonic, profile) {
   if (SUMMARY_MAP[mnemonic]) return SUMMARY_MAP[mnemonic];
   if (mnemonic.startsWith('CMP.') && mnemonic.endsWith('.AND')) {
-    return `Provisional v1.2 predicate-combining compare: pd = pd & (rs1 ${mnemonic.split('.')[1]} rs2).`;
+    return `Ratified v1.2 (BASE_PERF) predicate-combining compare: pd = pd & (rs1 ${mnemonic.split('.')[1]} rs2).`;
   }
   if (mnemonic.startsWith('CMP.') && mnemonic.endsWith('.OR')) {
-    return `Provisional v1.2 predicate-combining compare: pd = pd | (rs1 ${mnemonic.split('.')[1]} rs2).`;
+    return `Ratified v1.2 (BASE_PERF) predicate-combining compare: pd = pd | (rs1 ${mnemonic.split('.')[1]} rs2).`;
   }
   if (mnemonic.startsWith('CMP.')) {
     return `Integer comparison setting explicit predicate pd (masks top 7 bits when MCTL.TBI=1).`;
@@ -150,7 +180,7 @@ function describeInsn(mnemonic, profile) {
   if (mnemonic.startsWith('ST.')) return `Predicated base+offset synchronous store (${mnemonic.split('.')[1]}).`;
   if (mnemonic.startsWith('AMO.')) return `Scoped atomic read-modify-write executed in home ALU with explicit ordering & scope.`;
   if (mnemonic.startsWith('WAVE.REDUCE.')) return `Cross-lane SIMT wave reduction (${mnemonic.split('.')[2]}).`;
-  if (mnemonic.startsWith('MIN') || mnemonic.startsWith('MAX')) return `Provisional v1.2 single-cycle integer ${mnemonic} operation.`;
+  if (mnemonic.startsWith('MIN') || mnemonic.startsWith('MAX')) return `Ratified v1.2 (BASE_PERF) single-cycle integer ${mnemonic} operation.`;
   if (mnemonic.startsWith('P')) return `Boolean predicate register operation on p0-p7.`;
   return `${profile} canonical instruction (${mnemonic}).`;
 }
@@ -200,13 +230,15 @@ function buildRows() {
 
     fields.sort((a, b) => b.start - a.start);
 
-    const ratified = idx <= 110 && profile !== 'GFX_PROVISIONAL' && profile !== 'BASE_PERF';
+    const ratified = (idx <= 110 && profile !== 'GFX_PROVISIONAL') || profile === 'BASE_PERF';
     const status =
       idx <= 110 && profile !== 'GFX_PROVISIONAL'
         ? 'v1.0-RATIFIED'
         : profile === 'BASE_PERF'
-          ? 'v1.2-DRAFT'
-          : 'v1.1-PROVISIONAL';
+          ? 'v1.2-RATIFIED'
+          : profile === 'LANE_COMPUTE'
+            ? 'EXT-DRAFT'
+            : 'v1.1-PROVISIONAL';
 
     rows.push({
       index: idx,
@@ -251,8 +283,8 @@ const pdkList = Object.entries(pdks.profiles).map(([id, p]) => ({
   inSweep: pdks.sweep_profiles.includes(id),
 }));
 
-const output = `// AUTO-GENERATED from isa/full-encoding.json and asic/pdks.json via web/scripts/sync-data.mjs
-// Do not edit by hand — run \`npm run sync-data\` in web/ to regenerate.
+const output = `// AUTO-GENERATED from data/full-encoding.json and data/pdks.json via scripts/sync-data.mjs
+// Do not edit by hand — run \`npm run sync-data\` to regenerate.
 
 export interface BitField {
   name: string;
@@ -274,7 +306,7 @@ export interface InstructionRow {
   layout: string;
   width: 32 | 64;
   ratified: boolean;
-  status: 'v1.0-RATIFIED' | 'v1.1-PROVISIONAL' | 'v1.2-DRAFT';
+  status: 'v1.0-RATIFIED' | 'v1.2-RATIFIED' | 'v1.1-PROVISIONAL' | 'EXT-DRAFT';
   summary: string;
   fields: BitField[];
 }

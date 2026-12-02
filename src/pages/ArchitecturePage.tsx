@@ -41,9 +41,10 @@ const REF_MEM_MAP = [
   { range: '0x0000_0200_0000 – 0x0000_0201_0000', region: 'Local Core Timers', notes: 'Per-core timer comparison and interrupt delivery' },
   { range: '0x0000_0c00_0000 – 0x0000_1000_0000', region: 'Interrupt Controller', notes: 'Routes external device interrupts across cores cleanly' },
   { range: '0x0000_1000_0000 – 0x0000_1000_1000', region: 'Serial Console (UART)', notes: 'Boot console and interactive terminal I/O' },
-  { range: '0x0000_1000_1000 – 0x0000_1000_9000', region: 'VirtIO Peripheral Windows', notes: 'Eight standard 4 KiB slots for storage and networking' },
-  { range: '0x0000_1010_0000 – 0x0000_1011_0000', region: 'T64-DPU Display & Audio', notes: 'Control registers for dual 5K60 DisplayPort 2.1 output' },
-  { range: '0x0080_0000_0000 – 0x0100_0000_0000', region: '512 GiB Main System Memory', notes: 'Starts at 512 GiB so one large page entry can map the whole bank' },
+  { range: '0x0000_1000_2000 – 0x0000_1000_2008', region: 'v1.4 Platform Interrupts', notes: 'Ratified zero-opcode MMIO IRQ contract (cause 0x80, timer-first priority)' },
+  { range: '0x0000_1000_9000 – 0x0000_1000_a000', region: 'SoC PMU & Snoop Counters', notes: 'Hardware performance and RTL B-plane DMA snoop counters exposed in Linux sysfs' },
+  { range: '0x0000_1010_0000 – 0x0000_1011_0000', region: 'T64-DPU Display & Audio', notes: 'Control registers for dual 5K60 DisplayPort 2.1 output and IOMMU-backed scanout' },
+  { range: '0x0080_0000_0000 – 0x0100_0000_0000', region: '512 GiB Main System Memory', notes: 'Starts at 512 GiB so one large L3 page entry can map the whole coherent bank' },
 ];
 
 export function ArchitecturePage() {
@@ -52,8 +53,8 @@ export function ArchitecturePage() {
       <PageHero
         eyebrow="SoC & Memory Architecture"
         title="One Shared Memory Model Across CPUs, Graphics and AI"
-        subtitle="A OKTACEL-64 system-on-chip lets general-purpose cores, graphics shaders, matrix accelerators and displays share one coherent address space—with predictable memory ordering and clean virtual memory support for Linux."
-        badges={['UNIFIED COHERENT SOC', '48 & 57-BIT VIRTUAL MEMORY', 'DIRECT LINUX BOOT']}
+        subtitle="An OKTACEL-64 system-on-chip lets general-purpose cores, graphics shaders, matrix accelerators, PCIe/NVMe devices and displays share one coherent address space—verified with full RTL B-plane DMA snooping, dual-hart SMP and live Linux 7.3.6 boot."
+        badges={['UNIFIED COHERENT SOC', 'RTL B-PLANE DMA SNOOP', 'LINUX 7.3.6 ON RTL']}
         jumpLinks={[
           { id: 'soc-org', label: 'SoC Layout' },
           { id: 'scoped-memory', label: 'Memory Ordering' },
@@ -68,7 +69,7 @@ export function ArchitecturePage() {
           step="01"
           eyebrow="System Organisation"
           title="How a Complete OKTACEL-64 Die Is Organised"
-          description="Every block on a OKTACEL-64 die has a clear job and a dedicated communication lane. Latency-sensitive CPU requests travel on the demand network, whilst heavy AI and graphics streams stay on a separate bulk path."
+          description="Every block on an OKTACEL-64 die has a clear job and a dedicated communication lane. Latency-sensitive CPU requests travel on the demand network, whilst heavy AI, NVMe and graphics streams travel on a coherent bulk path with hardware DMA snooping."
         />
 
         <div className="die-card mb-6 rounded-2xl p-5 sm:p-6">

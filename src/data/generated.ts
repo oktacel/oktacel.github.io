@@ -1,5 +1,5 @@
-// AUTO-GENERATED from isa/full-encoding.json and asic/pdks.json via web/scripts/sync-data.mjs
-// Do not edit by hand — run `npm run sync-data` in web/ to regenerate.
+// AUTO-GENERATED from data/full-encoding.json and data/pdks.json via scripts/sync-data.mjs
+// Do not edit by hand — run `npm run sync-data` to regenerate.
 
 export interface BitField {
   name: string;
@@ -21,7 +21,7 @@ export interface InstructionRow {
   layout: string;
   width: 32 | 64;
   ratified: boolean;
-  status: 'v1.0-RATIFIED' | 'v1.1-PROVISIONAL' | 'v1.2-DRAFT';
+  status: 'v1.0-RATIFIED' | 'v1.2-RATIFIED' | 'v1.1-PROVISIONAL' | 'EXT-DRAFT';
   summary: string;
   fields: BitField[];
 }
@@ -6583,9 +6583,9 @@ export const INSTRUCTIONS: InstructionRow[] = [
     "selector": 0,
     "layout": "mac",
     "width": 32,
-    "ratified": false,
-    "status": "v1.2-DRAFT",
-    "summary": "Provisional v1.2 64-bit integer multiply-add: rd = rs1 * rs2 + rs3.",
+    "ratified": true,
+    "status": "v1.2-RATIFIED",
+    "summary": "Ratified v1.2 (BASE_PERF) 64-bit integer multiply-add: rd = rs1 * rs2 + rs3.",
     "fields": [
       {
         "name": "class",
@@ -6648,9 +6648,9 @@ export const INSTRUCTIONS: InstructionRow[] = [
     "selector": 1,
     "layout": "mac",
     "width": 32,
-    "ratified": false,
-    "status": "v1.2-DRAFT",
-    "summary": "Provisional v1.2 64-bit integer multiply-subtract: rd = rs3 - rs1 * rs2.",
+    "ratified": true,
+    "status": "v1.2-RATIFIED",
+    "summary": "Ratified v1.2 (BASE_PERF) 64-bit integer multiply-subtract: rd = rs3 - rs1 * rs2.",
     "fields": [
       {
         "name": "class",
@@ -6713,9 +6713,9 @@ export const INSTRUCTIONS: InstructionRow[] = [
     "selector": 2,
     "layout": "clmul",
     "width": 32,
-    "ratified": false,
-    "status": "v1.2-DRAFT",
-    "summary": "Provisional v1.2 carry-less multiply low (CRC / AES-GCM / polynomial arithmetic).",
+    "ratified": true,
+    "status": "v1.2-RATIFIED",
+    "summary": "Ratified v1.2 (BASE_PERF) carry-less multiply low (CRC / AES-GCM / polynomial arithmetic).",
     "fields": [
       {
         "name": "class",
@@ -6771,9 +6771,9 @@ export const INSTRUCTIONS: InstructionRow[] = [
     "selector": 3,
     "layout": "clmul",
     "width": 32,
-    "ratified": false,
-    "status": "v1.2-DRAFT",
-    "summary": "Provisional v1.2 carry-less multiply high.",
+    "ratified": true,
+    "status": "v1.2-RATIFIED",
+    "summary": "Ratified v1.2 (BASE_PERF) carry-less multiply high.",
     "fields": [
       {
         "name": "class",
@@ -6829,9 +6829,9 @@ export const INSTRUCTIONS: InstructionRow[] = [
     "selector": 0,
     "layout": "csinc",
     "width": 32,
-    "ratified": false,
-    "status": "v1.2-DRAFT",
-    "summary": "Provisional v1.2 conditional select-increment: rd = ps ? rs1 : rs2 + 1.",
+    "ratified": true,
+    "status": "v1.2-RATIFIED",
+    "summary": "Ratified v1.2 (BASE_PERF) conditional select-increment: rd = ps ? rs1 : rs2 + 1.",
     "fields": [
       {
         "name": "class",
@@ -6894,9 +6894,9 @@ export const INSTRUCTIONS: InstructionRow[] = [
     "selector": 1,
     "layout": "minmax",
     "width": 32,
-    "ratified": false,
-    "status": "v1.2-DRAFT",
-    "summary": "Provisional v1.2 single-cycle integer MIN operation.",
+    "ratified": true,
+    "status": "v1.2-RATIFIED",
+    "summary": "Ratified v1.2 (BASE_PERF) single-cycle integer MIN operation.",
     "fields": [
       {
         "name": "class",
@@ -6952,9 +6952,9 @@ export const INSTRUCTIONS: InstructionRow[] = [
     "selector": 2,
     "layout": "minmax",
     "width": 32,
-    "ratified": false,
-    "status": "v1.2-DRAFT",
-    "summary": "Provisional v1.2 single-cycle integer MAX operation.",
+    "ratified": true,
+    "status": "v1.2-RATIFIED",
+    "summary": "Ratified v1.2 (BASE_PERF) single-cycle integer MAX operation.",
     "fields": [
       {
         "name": "class",
@@ -7010,9 +7010,9 @@ export const INSTRUCTIONS: InstructionRow[] = [
     "selector": 3,
     "layout": "minmax",
     "width": 32,
-    "ratified": false,
-    "status": "v1.2-DRAFT",
-    "summary": "Provisional v1.2 single-cycle integer MINU operation.",
+    "ratified": true,
+    "status": "v1.2-RATIFIED",
+    "summary": "Ratified v1.2 (BASE_PERF) single-cycle integer MINU operation.",
     "fields": [
       {
         "name": "class",
@@ -7068,9 +7068,9 @@ export const INSTRUCTIONS: InstructionRow[] = [
     "selector": 4,
     "layout": "minmax",
     "width": 32,
-    "ratified": false,
-    "status": "v1.2-DRAFT",
-    "summary": "Provisional v1.2 single-cycle integer MAXU operation.",
+    "ratified": true,
+    "status": "v1.2-RATIFIED",
+    "summary": "Ratified v1.2 (BASE_PERF) single-cycle integer MAXU operation.",
     "fields": [
       {
         "name": "class",
@@ -7126,9 +7126,9 @@ export const INSTRUCTIONS: InstructionRow[] = [
     "selector": 0,
     "layout": "cmp",
     "width": 32,
-    "ratified": false,
-    "status": "v1.2-DRAFT",
-    "summary": "Provisional v1.2 predicate-combining compare: pd = pd & (rs1 EQ rs2).",
+    "ratified": true,
+    "status": "v1.2-RATIFIED",
+    "summary": "Ratified v1.2 (BASE_PERF) predicate-combining compare: pd = pd & (rs1 EQ rs2).",
     "fields": [
       {
         "name": "class",
@@ -7184,9 +7184,9 @@ export const INSTRUCTIONS: InstructionRow[] = [
     "selector": 1,
     "layout": "cmp",
     "width": 32,
-    "ratified": false,
-    "status": "v1.2-DRAFT",
-    "summary": "Provisional v1.2 predicate-combining compare: pd = pd & (rs1 NE rs2).",
+    "ratified": true,
+    "status": "v1.2-RATIFIED",
+    "summary": "Ratified v1.2 (BASE_PERF) predicate-combining compare: pd = pd & (rs1 NE rs2).",
     "fields": [
       {
         "name": "class",
@@ -7242,9 +7242,9 @@ export const INSTRUCTIONS: InstructionRow[] = [
     "selector": 2,
     "layout": "cmp",
     "width": 32,
-    "ratified": false,
-    "status": "v1.2-DRAFT",
-    "summary": "Provisional v1.2 predicate-combining compare: pd = pd & (rs1 LT rs2).",
+    "ratified": true,
+    "status": "v1.2-RATIFIED",
+    "summary": "Ratified v1.2 (BASE_PERF) predicate-combining compare: pd = pd & (rs1 LT rs2).",
     "fields": [
       {
         "name": "class",
@@ -7300,9 +7300,9 @@ export const INSTRUCTIONS: InstructionRow[] = [
     "selector": 3,
     "layout": "cmp",
     "width": 32,
-    "ratified": false,
-    "status": "v1.2-DRAFT",
-    "summary": "Provisional v1.2 predicate-combining compare: pd = pd & (rs1 LE rs2).",
+    "ratified": true,
+    "status": "v1.2-RATIFIED",
+    "summary": "Ratified v1.2 (BASE_PERF) predicate-combining compare: pd = pd & (rs1 LE rs2).",
     "fields": [
       {
         "name": "class",
@@ -7358,9 +7358,9 @@ export const INSTRUCTIONS: InstructionRow[] = [
     "selector": 4,
     "layout": "cmp",
     "width": 32,
-    "ratified": false,
-    "status": "v1.2-DRAFT",
-    "summary": "Provisional v1.2 predicate-combining compare: pd = pd & (rs1 LTU rs2).",
+    "ratified": true,
+    "status": "v1.2-RATIFIED",
+    "summary": "Ratified v1.2 (BASE_PERF) predicate-combining compare: pd = pd & (rs1 LTU rs2).",
     "fields": [
       {
         "name": "class",
@@ -7416,9 +7416,9 @@ export const INSTRUCTIONS: InstructionRow[] = [
     "selector": 5,
     "layout": "cmp",
     "width": 32,
-    "ratified": false,
-    "status": "v1.2-DRAFT",
-    "summary": "Provisional v1.2 predicate-combining compare: pd = pd & (rs1 LEU rs2).",
+    "ratified": true,
+    "status": "v1.2-RATIFIED",
+    "summary": "Ratified v1.2 (BASE_PERF) predicate-combining compare: pd = pd & (rs1 LEU rs2).",
     "fields": [
       {
         "name": "class",
@@ -7474,9 +7474,9 @@ export const INSTRUCTIONS: InstructionRow[] = [
     "selector": 8,
     "layout": "cmp",
     "width": 32,
-    "ratified": false,
-    "status": "v1.2-DRAFT",
-    "summary": "Provisional v1.2 predicate-combining compare: pd = pd | (rs1 EQ rs2).",
+    "ratified": true,
+    "status": "v1.2-RATIFIED",
+    "summary": "Ratified v1.2 (BASE_PERF) predicate-combining compare: pd = pd | (rs1 EQ rs2).",
     "fields": [
       {
         "name": "class",
@@ -7532,9 +7532,9 @@ export const INSTRUCTIONS: InstructionRow[] = [
     "selector": 9,
     "layout": "cmp",
     "width": 32,
-    "ratified": false,
-    "status": "v1.2-DRAFT",
-    "summary": "Provisional v1.2 predicate-combining compare: pd = pd | (rs1 NE rs2).",
+    "ratified": true,
+    "status": "v1.2-RATIFIED",
+    "summary": "Ratified v1.2 (BASE_PERF) predicate-combining compare: pd = pd | (rs1 NE rs2).",
     "fields": [
       {
         "name": "class",
@@ -7590,9 +7590,9 @@ export const INSTRUCTIONS: InstructionRow[] = [
     "selector": 10,
     "layout": "cmp",
     "width": 32,
-    "ratified": false,
-    "status": "v1.2-DRAFT",
-    "summary": "Provisional v1.2 predicate-combining compare: pd = pd | (rs1 LT rs2).",
+    "ratified": true,
+    "status": "v1.2-RATIFIED",
+    "summary": "Ratified v1.2 (BASE_PERF) predicate-combining compare: pd = pd | (rs1 LT rs2).",
     "fields": [
       {
         "name": "class",
@@ -7648,9 +7648,9 @@ export const INSTRUCTIONS: InstructionRow[] = [
     "selector": 11,
     "layout": "cmp",
     "width": 32,
-    "ratified": false,
-    "status": "v1.2-DRAFT",
-    "summary": "Provisional v1.2 predicate-combining compare: pd = pd | (rs1 LE rs2).",
+    "ratified": true,
+    "status": "v1.2-RATIFIED",
+    "summary": "Ratified v1.2 (BASE_PERF) predicate-combining compare: pd = pd | (rs1 LE rs2).",
     "fields": [
       {
         "name": "class",
@@ -7706,9 +7706,9 @@ export const INSTRUCTIONS: InstructionRow[] = [
     "selector": 12,
     "layout": "cmp",
     "width": 32,
-    "ratified": false,
-    "status": "v1.2-DRAFT",
-    "summary": "Provisional v1.2 predicate-combining compare: pd = pd | (rs1 LTU rs2).",
+    "ratified": true,
+    "status": "v1.2-RATIFIED",
+    "summary": "Ratified v1.2 (BASE_PERF) predicate-combining compare: pd = pd | (rs1 LTU rs2).",
     "fields": [
       {
         "name": "class",
@@ -7764,9 +7764,9 @@ export const INSTRUCTIONS: InstructionRow[] = [
     "selector": 13,
     "layout": "cmp",
     "width": 32,
-    "ratified": false,
-    "status": "v1.2-DRAFT",
-    "summary": "Provisional v1.2 predicate-combining compare: pd = pd | (rs1 LEU rs2).",
+    "ratified": true,
+    "status": "v1.2-RATIFIED",
+    "summary": "Ratified v1.2 (BASE_PERF) predicate-combining compare: pd = pd | (rs1 LEU rs2).",
     "fields": [
       {
         "name": "class",
@@ -7822,9 +7822,9 @@ export const INSTRUCTIONS: InstructionRow[] = [
     "selector": 0,
     "layout": "pair",
     "width": 32,
-    "ratified": false,
-    "status": "v1.2-DRAFT",
-    "summary": "Provisional v1.2 predicated 64-bit register-pair load (aligned even pair).",
+    "ratified": true,
+    "status": "v1.2-RATIFIED",
+    "summary": "Ratified v1.2 (BASE_PERF) predicated 64-bit register-pair load (aligned even pair).",
     "fields": [
       {
         "name": "class",
@@ -7887,9 +7887,9 @@ export const INSTRUCTIONS: InstructionRow[] = [
     "selector": 1,
     "layout": "pair",
     "width": 32,
-    "ratified": false,
-    "status": "v1.2-DRAFT",
-    "summary": "Provisional v1.2 predicated 64-bit register-pair store (aligned even pair).",
+    "ratified": true,
+    "status": "v1.2-RATIFIED",
+    "summary": "Ratified v1.2 (BASE_PERF) predicated 64-bit register-pair store (aligned even pair).",
     "fields": [
       {
         "name": "class",
@@ -7946,15 +7946,15 @@ export const INSTRUCTIONS: InstructionRow[] = [
     "index": 134,
     "mnemonic": "WAVE.BALLOT",
     "profile": "LANE_COMPUTE",
-    "category": "Scalar Integer ALU",
+    "category": "SIMT Wave & Reduction",
     "cls": 3,
     "opcode": 59,
     "selector": 5,
     "layout": "waveballot",
     "width": 64,
     "ratified": false,
-    "status": "v1.1-PROVISIONAL",
-    "summary": "LANE_COMPUTE canonical instruction (WAVE.BALLOT).",
+    "status": "EXT-DRAFT",
+    "summary": "LANE_COMPUTE subgroup ballot collecting per-lane predicate bits across active SIMT lanes into a bitmask.",
     "fields": [
       {
         "name": "ext_tag",
@@ -8004,15 +8004,15 @@ export const INSTRUCTIONS: InstructionRow[] = [
     "index": 135,
     "mnemonic": "VPOPCNT_LT",
     "profile": "LANE_COMPUTE",
-    "category": "Scalar Integer ALU",
+    "category": "Vector Compute & Math",
     "cls": 3,
     "opcode": 59,
     "selector": 6,
     "layout": "vpopcntlt",
     "width": 64,
     "ratified": false,
-    "status": "v1.1-PROVISIONAL",
-    "summary": "LANE_COMPUTE canonical instruction (VPOPCNT_LT).",
+    "status": "EXT-DRAFT",
+    "summary": "LANE_COMPUTE exclusive prefix population count of active lanes below each lane index (for stream compaction).",
     "fields": [
       {
         "name": "ext_tag",
@@ -8069,15 +8069,15 @@ export const INSTRUCTIONS: InstructionRow[] = [
     "index": 136,
     "mnemonic": "WAVE.SCAN.ADD",
     "profile": "LANE_COMPUTE",
-    "category": "Scalar Integer ALU",
+    "category": "SIMT Wave & Reduction",
     "cls": 3,
     "opcode": 59,
     "selector": 7,
     "layout": "wavescan",
     "width": 64,
     "ratified": false,
-    "status": "v1.1-PROVISIONAL",
-    "summary": "LANE_COMPUTE canonical instruction (WAVE.SCAN.ADD).",
+    "status": "EXT-DRAFT",
+    "summary": "LANE_COMPUTE cross-lane subgroup prefix-sum scan across active SIMT lanes.",
     "fields": [
       {
         "name": "ext_tag",
@@ -8148,15 +8148,15 @@ export const INSTRUCTIONS: InstructionRow[] = [
     "index": 137,
     "mnemonic": "WAVE.MATCH",
     "profile": "LANE_COMPUTE",
-    "category": "Scalar Integer ALU",
+    "category": "SIMT Wave & Reduction",
     "cls": 3,
     "opcode": 59,
     "selector": 8,
     "layout": "wavematch",
     "width": 64,
     "ratified": false,
-    "status": "v1.1-PROVISIONAL",
-    "summary": "LANE_COMPUTE canonical instruction (WAVE.MATCH).",
+    "status": "EXT-DRAFT",
+    "summary": "LANE_COMPUTE subgroup value-match mask returning lanes with equal operand values.",
     "fields": [
       {
         "name": "ext_tag",
@@ -8227,15 +8227,15 @@ export const INSTRUCTIONS: InstructionRow[] = [
     "index": 138,
     "mnemonic": "VBDEP",
     "profile": "LANE_COMPUTE",
-    "category": "Scalar Integer ALU",
+    "category": "Vector Compute & Math",
     "cls": 3,
     "opcode": 59,
     "selector": 9,
     "layout": "vbdep",
     "width": 64,
     "ratified": false,
-    "status": "v1.1-PROVISIONAL",
-    "summary": "LANE_COMPUTE canonical instruction (VBDEP).",
+    "status": "EXT-DRAFT",
+    "summary": "LANE_COMPUTE per-lane parallel bit deposit under lane mask.",
     "fields": [
       {
         "name": "ext_tag",
@@ -8320,15 +8320,15 @@ export const INSTRUCTIONS: InstructionRow[] = [
     "index": 139,
     "mnemonic": "VMIN",
     "profile": "LANE_COMPUTE",
-    "category": "Scalar Integer ALU",
+    "category": "Vector Compute & Math",
     "cls": 3,
     "opcode": 59,
     "selector": 10,
     "layout": "esc_vbin",
     "width": 64,
     "ratified": false,
-    "status": "v1.1-PROVISIONAL",
-    "summary": "LANE_COMPUTE canonical instruction (VMIN).",
+    "status": "EXT-DRAFT",
+    "summary": "LANE_COMPUTE per-lane vector minimum across active SIMT lanes.",
     "fields": [
       {
         "name": "ext_tag",
@@ -8399,15 +8399,15 @@ export const INSTRUCTIONS: InstructionRow[] = [
     "index": 140,
     "mnemonic": "VMAX",
     "profile": "LANE_COMPUTE",
-    "category": "Scalar Integer ALU",
+    "category": "Vector Compute & Math",
     "cls": 3,
     "opcode": 59,
     "selector": 11,
     "layout": "esc_vbin",
     "width": 64,
     "ratified": false,
-    "status": "v1.1-PROVISIONAL",
-    "summary": "LANE_COMPUTE canonical instruction (VMAX).",
+    "status": "EXT-DRAFT",
+    "summary": "LANE_COMPUTE per-lane vector maximum across active SIMT lanes.",
     "fields": [
       {
         "name": "ext_tag",
@@ -8478,15 +8478,15 @@ export const INSTRUCTIONS: InstructionRow[] = [
     "index": 141,
     "mnemonic": "VCMP.EQ",
     "profile": "LANE_COMPUTE",
-    "category": "Scalar Integer ALU",
+    "category": "Vector Compare & Select",
     "cls": 3,
     "opcode": 59,
     "selector": 12,
     "layout": "esc_vcmp",
     "width": 64,
     "ratified": false,
-    "status": "v1.1-PROVISIONAL",
-    "summary": "LANE_COMPUTE canonical instruction (VCMP.EQ).",
+    "status": "EXT-DRAFT",
+    "summary": "LANE_COMPUTE per-lane equality comparison producing vector/predicate mask.",
     "fields": [
       {
         "name": "ext_tag",
@@ -8557,15 +8557,15 @@ export const INSTRUCTIONS: InstructionRow[] = [
     "index": 142,
     "mnemonic": "VCMP.NE",
     "profile": "LANE_COMPUTE",
-    "category": "Scalar Integer ALU",
+    "category": "Vector Compare & Select",
     "cls": 3,
     "opcode": 59,
     "selector": 13,
     "layout": "esc_vcmp",
     "width": 64,
     "ratified": false,
-    "status": "v1.1-PROVISIONAL",
-    "summary": "LANE_COMPUTE canonical instruction (VCMP.NE).",
+    "status": "EXT-DRAFT",
+    "summary": "LANE_COMPUTE per-lane inequality comparison producing vector/predicate mask.",
     "fields": [
       {
         "name": "ext_tag",
@@ -8636,15 +8636,15 @@ export const INSTRUCTIONS: InstructionRow[] = [
     "index": 143,
     "mnemonic": "VCMP.LT",
     "profile": "LANE_COMPUTE",
-    "category": "Scalar Integer ALU",
+    "category": "Vector Compare & Select",
     "cls": 3,
     "opcode": 59,
     "selector": 14,
     "layout": "esc_vcmp",
     "width": 64,
     "ratified": false,
-    "status": "v1.1-PROVISIONAL",
-    "summary": "LANE_COMPUTE canonical instruction (VCMP.LT).",
+    "status": "EXT-DRAFT",
+    "summary": "LANE_COMPUTE per-lane less-than comparison producing vector/predicate mask.",
     "fields": [
       {
         "name": "ext_tag",
@@ -8715,15 +8715,15 @@ export const INSTRUCTIONS: InstructionRow[] = [
     "index": 144,
     "mnemonic": "VCMP.LE",
     "profile": "LANE_COMPUTE",
-    "category": "Scalar Integer ALU",
+    "category": "Vector Compare & Select",
     "cls": 3,
     "opcode": 59,
     "selector": 15,
     "layout": "esc_vcmp",
     "width": 64,
     "ratified": false,
-    "status": "v1.1-PROVISIONAL",
-    "summary": "LANE_COMPUTE canonical instruction (VCMP.LE).",
+    "status": "EXT-DRAFT",
+    "summary": "LANE_COMPUTE per-lane less-or-equal comparison producing vector/predicate mask.",
     "fields": [
       {
         "name": "ext_tag",
@@ -8794,15 +8794,15 @@ export const INSTRUCTIONS: InstructionRow[] = [
     "index": 145,
     "mnemonic": "VSEL",
     "profile": "LANE_COMPUTE",
-    "category": "Scalar Integer ALU",
+    "category": "Vector Compare & Select",
     "cls": 3,
     "opcode": 59,
     "selector": 16,
     "layout": "esc_vbin",
     "width": 64,
     "ratified": false,
-    "status": "v1.1-PROVISIONAL",
-    "summary": "LANE_COMPUTE canonical instruction (VSEL).",
+    "status": "EXT-DRAFT",
+    "summary": "LANE_COMPUTE per-lane predicated vector select.",
     "fields": [
       {
         "name": "ext_tag",
@@ -8873,15 +8873,15 @@ export const INSTRUCTIONS: InstructionRow[] = [
     "index": 146,
     "mnemonic": "VAND",
     "profile": "LANE_COMPUTE",
-    "category": "Scalar Integer ALU",
+    "category": "Vector Compute & Math",
     "cls": 3,
     "opcode": 59,
     "selector": 17,
     "layout": "esc_vbin",
     "width": 64,
     "ratified": false,
-    "status": "v1.1-PROVISIONAL",
-    "summary": "LANE_COMPUTE canonical instruction (VAND).",
+    "status": "EXT-DRAFT",
+    "summary": "LANE_COMPUTE per-lane bitwise AND across active lanes.",
     "fields": [
       {
         "name": "ext_tag",
@@ -8952,15 +8952,15 @@ export const INSTRUCTIONS: InstructionRow[] = [
     "index": 147,
     "mnemonic": "VOR",
     "profile": "LANE_COMPUTE",
-    "category": "Scalar Integer ALU",
+    "category": "Vector Compute & Math",
     "cls": 3,
     "opcode": 59,
     "selector": 18,
     "layout": "esc_vbin",
     "width": 64,
     "ratified": false,
-    "status": "v1.1-PROVISIONAL",
-    "summary": "LANE_COMPUTE canonical instruction (VOR).",
+    "status": "EXT-DRAFT",
+    "summary": "LANE_COMPUTE per-lane bitwise OR across active lanes.",
     "fields": [
       {
         "name": "ext_tag",
@@ -9031,15 +9031,15 @@ export const INSTRUCTIONS: InstructionRow[] = [
     "index": 148,
     "mnemonic": "VXOR",
     "profile": "LANE_COMPUTE",
-    "category": "Scalar Integer ALU",
+    "category": "Vector Compute & Math",
     "cls": 3,
     "opcode": 59,
     "selector": 19,
     "layout": "esc_vbin",
     "width": 64,
     "ratified": false,
-    "status": "v1.1-PROVISIONAL",
-    "summary": "LANE_COMPUTE canonical instruction (VXOR).",
+    "status": "EXT-DRAFT",
+    "summary": "LANE_COMPUTE per-lane bitwise XOR across active lanes.",
     "fields": [
       {
         "name": "ext_tag",
@@ -9110,15 +9110,15 @@ export const INSTRUCTIONS: InstructionRow[] = [
     "index": 149,
     "mnemonic": "WAVE.SHFL.ROT",
     "profile": "LANE_COMPUTE",
-    "category": "Scalar Integer ALU",
+    "category": "SIMT Wave & Reduction",
     "cls": 3,
     "opcode": 59,
     "selector": 20,
     "layout": "esc_shfl_rot",
     "width": 64,
     "ratified": false,
-    "status": "v1.1-PROVISIONAL",
-    "summary": "LANE_COMPUTE canonical instruction (WAVE.SHFL.ROT).",
+    "status": "EXT-DRAFT",
+    "summary": "LANE_COMPUTE subgroup rotational cross-lane shuffle.",
     "fields": [
       {
         "name": "ext_tag",
@@ -9196,15 +9196,15 @@ export const INSTRUCTIONS: InstructionRow[] = [
     "index": 150,
     "mnemonic": "VRSQRT",
     "profile": "LANE_COMPUTE",
-    "category": "Scalar Integer ALU",
+    "category": "Vector Compute & Math",
     "cls": 3,
     "opcode": 59,
     "selector": 21,
     "layout": "esc_vunary",
     "width": 64,
     "ratified": false,
-    "status": "v1.1-PROVISIONAL",
-    "summary": "LANE_COMPUTE canonical instruction (VRSQRT).",
+    "status": "EXT-DRAFT",
+    "summary": "LANE_COMPUTE per-lane reciprocal square root approximation (1/sqrt(x)).",
     "fields": [
       {
         "name": "ext_tag",
@@ -9268,15 +9268,15 @@ export const INSTRUCTIONS: InstructionRow[] = [
     "index": 151,
     "mnemonic": "VEXP2",
     "profile": "LANE_COMPUTE",
-    "category": "Scalar Integer ALU",
+    "category": "Vector Compute & Math",
     "cls": 3,
     "opcode": 59,
     "selector": 22,
     "layout": "esc_vunary",
     "width": 64,
     "ratified": false,
-    "status": "v1.1-PROVISIONAL",
-    "summary": "LANE_COMPUTE canonical instruction (VEXP2).",
+    "status": "EXT-DRAFT",
+    "summary": "LANE_COMPUTE per-lane base-2 exponential approximation (2^x).",
     "fields": [
       {
         "name": "ext_tag",
@@ -9340,15 +9340,15 @@ export const INSTRUCTIONS: InstructionRow[] = [
     "index": 152,
     "mnemonic": "VLOG2",
     "profile": "LANE_COMPUTE",
-    "category": "Scalar Integer ALU",
+    "category": "Vector Compute & Math",
     "cls": 3,
     "opcode": 59,
     "selector": 23,
     "layout": "esc_vunary",
     "width": 64,
     "ratified": false,
-    "status": "v1.1-PROVISIONAL",
-    "summary": "LANE_COMPUTE canonical instruction (VLOG2).",
+    "status": "EXT-DRAFT",
+    "summary": "LANE_COMPUTE per-lane base-2 logarithm approximation (log2(x)).",
     "fields": [
       {
         "name": "ext_tag",
@@ -9412,15 +9412,15 @@ export const INSTRUCTIONS: InstructionRow[] = [
     "index": 153,
     "mnemonic": "VLD.D",
     "profile": "LANE_COMPUTE",
-    "category": "Scalar Integer ALU",
+    "category": "Vector Memory & Atomics",
     "cls": 3,
     "opcode": 59,
     "selector": 24,
     "layout": "esc_vld_d",
     "width": 64,
     "ratified": false,
-    "status": "v1.1-PROVISIONAL",
-    "summary": "LANE_COMPUTE canonical instruction (VLD.D).",
+    "status": "EXT-DRAFT",
+    "summary": "LANE_COMPUTE predicated 64-bit vector lane load.",
     "fields": [
       {
         "name": "ext_tag",
@@ -9498,15 +9498,15 @@ export const INSTRUCTIONS: InstructionRow[] = [
     "index": 154,
     "mnemonic": "VST.D",
     "profile": "LANE_COMPUTE",
-    "category": "Scalar Integer ALU",
+    "category": "Vector Memory & Atomics",
     "cls": 3,
     "opcode": 59,
     "selector": 25,
     "layout": "esc_vst_d",
     "width": 64,
     "ratified": false,
-    "status": "v1.1-PROVISIONAL",
-    "summary": "LANE_COMPUTE canonical instruction (VST.D).",
+    "status": "EXT-DRAFT",
+    "summary": "LANE_COMPUTE predicated 64-bit vector lane store.",
     "fields": [
       {
         "name": "ext_tag",
@@ -9584,15 +9584,15 @@ export const INSTRUCTIONS: InstructionRow[] = [
     "index": 155,
     "mnemonic": "VAMO.D",
     "profile": "LANE_COMPUTE",
-    "category": "Scalar Integer ALU",
+    "category": "Vector Memory & Atomics",
     "cls": 3,
     "opcode": 59,
     "selector": 26,
     "layout": "esc_vamo_d",
     "width": 64,
     "ratified": false,
-    "status": "v1.1-PROVISIONAL",
-    "summary": "LANE_COMPUTE canonical instruction (VAMO.D).",
+    "status": "EXT-DRAFT",
+    "summary": "LANE_COMPUTE scoped 64-bit vector atomic read-modify-write.",
     "fields": [
       {
         "name": "ext_tag",

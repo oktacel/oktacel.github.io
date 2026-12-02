@@ -24,8 +24,8 @@ const SILICON_ITEMS = [
 
 const ISA_ITEMS = [
   { to: '/isa', label: 'ISA & Profiles', desc: 'How the instruction set stays clean and future-proof', icon: BookOpen },
-  { to: '/instructions', label: 'Instruction Explorer', desc: 'Browse and inspect all 134 canonical instructions', icon: Binary },
-  { to: '/abi', label: 'ABI & Toolchain', desc: 'Registers, ELF binaries, LLVM 22 and Linux 7.3.6', icon: Terminal },
+  { to: '/instructions', label: 'Instruction Explorer', desc: 'Browse and inspect all 156 canonical instructions', icon: Binary },
+  { to: '/abi', label: 'ABI & Toolchain', desc: 'Registers, ELF binaries, LLVM 22.1.8 and Linux 7.3.6', icon: Terminal },
 ];
 
 const ALL_MOBILE = [
@@ -89,7 +89,7 @@ export function Layout() {
                   OKTACEL-64
                 </span>
                 <span className="hidden rounded border border-emerald-500/30 bg-emerald-500/10 px-1.5 py-0.5 font-mono text-[10px] font-medium text-emerald-300 sm:inline-block">
-                  v1.0-RATIFIED
+                  v1.4-RATIFIED
                 </span>
               </div>
               <div className="font-mono text-[10px] tracking-wider text-slate-400">
@@ -333,8 +333,8 @@ export function Layout() {
                 </div>
                 <ul className="mt-3 space-y-2 text-xs text-slate-400">
                   <li><Link to="/isa" className="hover:text-amber-300">ISA &amp; Profiles</Link></li>
-                  <li><Link to="/instructions" className="hover:text-amber-300">134 Instruction Explorer</Link></li>
-                  <li><Link to="/abi" className="hover:text-amber-300">ABI &amp; LLVM 22</Link></li>
+                  <li><Link to="/instructions" className="hover:text-amber-300">156 Instruction Explorer</Link></li>
+                  <li><Link to="/abi" className="hover:text-amber-300">ABI &amp; LLVM 22.1.8</Link></li>
                   <li><Link to="/licensing" className="hover:text-amber-300">Open-Source &amp; ASIC Licences</Link></li>
                 </ul>
               </div>
@@ -343,9 +343,9 @@ export function Layout() {
                   Release Summary
                 </div>
                 <ul className="mt-3 space-y-1.5 font-mono text-[11px] text-slate-400">
-                  <li>Baseline: <span className="text-emerald-300">v1.0-ratified</span></li>
+                  <li>Ratified: <span className="text-emerald-300">v1.0 · v1.2 · v1.4</span></li>
                   <li>Open Specs: <span className="text-cyan-300">CC-BY-4.0</span></li>
-                  <li>Open Code: <span className="text-cyan-300">Apache-2.0</span></li>
+                  <li>Open Code: <span className="text-cyan-300">Apache-2.0 / GPL-2.0 / MIT</span></li>
                   <li>PDK / ASIC RTL: <span className="text-amber-300">Commercial Fee</span></li>
                 </ul>
               </div>

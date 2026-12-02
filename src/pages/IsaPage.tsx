@@ -4,12 +4,14 @@ import { PageHero, SectionTitle, BitDiagram, StatusPill, ChapterNav } from '../c
 import { FMT_REGISTRY, SYS_INFO_QUERIES, DESCRIPTOR_LAYOUT } from '../data/generated';
 
 const PROFILES = [
-  { name: 'BASE', status: 'v1.0-RATIFIED', req: 'None', scope: 'Core 64-bit integer computing, predicates, memory access, atomics, traps and hardware discovery.' },
-  { name: 'LANE', status: 'v1.0-RATIFIED', req: 'BASE', scope: 'Scalable vector computing, IEEE scalar floating-point (shared in lane 0), GPU shader waves and local scratchpad SRAM.' },
+  { name: 'BASE', status: 'v1.0-RATIFIED', req: 'None', scope: 'Core 64-bit integer computing, predicates, PMASK, memory access, scoped atomics, traps and SYS.INFO discovery (rows 0–75).' },
+  { name: 'LANE', status: 'v1.0-RATIFIED', req: 'BASE', scope: 'Scalable vector computing, IEEE scalar floating-point (shared in lane 0), structured SIMT waves and workgroup scratchpad SRAM.' },
   { name: 'TILE', status: 'v1.0-RATIFIED', req: 'BASE + LANE', scope: '2D matrix maths, 128-bit memory descriptors, background 1D/2D transfers, barrier tickets, OCP microscaling and 2:4 sparsity.' },
-  { name: 'GFX', status: 'v1.1-PROVISIONAL', req: 'TILE', scope: 'Dedicated texture sampling, triangle interpolation and hardware ray-intersection instructions.' },
+  { name: 'BASE_PERF (v1.2)', status: 'v1.2-RATIFIED', req: 'BASE', scope: '23 ratified performance packets (rows 111–133, PROFILE_BITS[4]): LDP.D/STP.D, CSINC, MIN/MAX/MINU/MAXU, CMP.*.{AND,OR}, MADD/MSUB and CLMUL/CLMULH.' },
+  { name: 'Platform IRQs (v1.4)', status: 'v1.4-RATIFIED', req: 'BASE', scope: 'Zero-opcode single-hart MMIO interrupt contract (0x10002000–0x10002008), cause 0x80, timer-first priority and exact CSR_TRAP_PMASK ERET restore.' },
+  { name: 'LANE_COMPUTE', status: 'EXT-DRAFT', req: 'BASE + LANE', scope: '22 SIMT wave & compute extensions (rows 134–155): WAVE.BALLOT, WAVE.SCAN.ADD, WAVE.MATCH, VPOPCNT_LT, VRSQRT/VEXP2/VLOG2 and 64-bit vector memory/atomics.' },
+  { name: 'GFX', status: 'v1.1-PROVISIONAL', req: 'TILE', scope: 'Dedicated texture sampling, triangle interpolation and hardware ray-intersection instructions (rows 107–110).' },
   { name: 'Ring 2', status: 'v1.1-PROVISIONAL', req: 'BASE', scope: 'Hypervisor and root virtualisation privilege ring.' },
-  { name: 'v1.2 BASE_PERF', status: 'v1.2-DRAFT', req: 'BASE', scope: '23 optional performance instructions: pair loads/stores, min/max, conditional increment, integer multiply-add and carry-less multiply.' },
 ];
 
 const OPCODE_RANGES = [
@@ -50,10 +52,10 @@ export function IsaPage() {
   return (
     <div>
       <PageHero
-        eyebrow="Instruction Set Architecture · v1.0-RATIFIED"
+        eyebrow="Instruction Set Architecture · v1.0 / v1.2 / v1.4 RATIFIED"
         title="A Clean-Sheet 64-Bit Instruction Set Built to Last 25 Years"
-        subtitle="Ratified unanimously (5–0) in November 2026, OKTACEL-64 replaces decades of legacy encoding clutter with simple 32-bit and 64-bit instruction packets, explicit predicates and future-proof numeric format tables."
-        badges={['v1.0-RATIFIED', '2026–2051 HORIZON', 'SINGLE SOURCE OF TRUTH']}
+        subtitle="Ratified unanimously across v1.0 BASE/LANE/TILE (5–0), v1.2 BASE_PERF (5–0), and v1.4 Platform Interrupts (3–0) in November 2026, OKTACEL-64 replaces legacy encoding clutter with aligned 32-bit/64-bit packets, explicit predicates and future-proof numeric format tables."
+        badges={['v1.0 · v1.2 · v1.4 RATIFIED', '2026–2051 HORIZON', 'SINGLE SOURCE OF TRUTH']}
         jumpLinks={[
           { id: 'packets', label: 'Instruction Packets' },
           { id: 'pmask', label: 'Branchless PMASK' },
@@ -71,7 +73,7 @@ export function IsaPage() {
             </div>
             <h2 className="text-2xl font-bold text-white sm:text-3xl">Simple 32-Bit and 64-Bit Instruction Packets</h2>
             <p className="mt-2.5 max-w-2xl text-base leading-relaxed text-slate-300">
-              A OKTACEL-64 decoder never has to scan variable-length prefixes. Just looking at the top two
+              An OKTACEL-64 decoder never has to scan variable-length prefixes. Just looking at the top two
               bits tells the hardware immediately whether an instruction is 32 bits wide or an 8-byte-aligned
               64-bit extended instruction.
             </p>
@@ -80,7 +82,7 @@ export function IsaPage() {
             to="/instructions"
             className="inline-flex items-center gap-1.5 rounded-xl bg-amber-400 px-4 py-2.5 text-xs font-semibold text-slate-950 transition hover:bg-amber-300"
           >
-            Browse All 134 Instructions
+            Browse All 156 Instructions
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
@@ -368,7 +370,7 @@ export function IsaPage() {
 
       <ChapterNav
         prev={{ to: '/architecture', label: 'SoC & Memory', subtitle: 'Shared memory model and virtual addressing' }}
-        next={{ to: '/instructions', label: 'Instruction Explorer', subtitle: 'Browse all 134 canonical opcodes' }}
+        next={{ to: '/instructions', label: 'Instruction Explorer', subtitle: 'Browse all 156 canonical opcodes' }}
       />
     </div>
   );

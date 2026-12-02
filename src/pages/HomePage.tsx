@@ -15,32 +15,32 @@ import { MetricTile, SectionTitle, StatusPill } from '../components/UiPrimitives
 const FOUR_PILLARS = [
   {
     tag: 'BASE · Scalar Computing',
-    badge: 'v1.0-RATIFIED',
+    badge: 'v1.0 / v1.2 / v1.4 RATIFIED',
     accent: 'text-amber-300',
     border: 'border-amber-500/30',
     title: 'Fast, Predictable General-Purpose Cores',
     prose:
-      'Every OKTACEL-64 chip starts with a clean 64-bit scalar core built to run operating systems such as Linux smoothly. Rather than relying on a legacy flags register that complicates high-speed execution, it uses explicit predicate registers and simple 32-bit and 64-bit instruction packets.',
+      'Every OKTACEL-64 chip starts with a clean 64-bit scalar core built to run operating systems such as Linux smoothly. Explicit predicate registers, aligned 32-bit/64-bit packets, ratified v1.2 BASE_PERF extensions, and v1.4 platform interrupts eliminate legacy flags bottlenecks.',
     facts: [
-      '32 general-purpose 64-bit registers and 8 predicate registers',
-      'Boots Linux 7.3.6 to a BusyBox shell using a native LLVM 22 compiler',
-      'Mathematically verified core pipeline and official CoreMark 2K results',
+      'Configurable 5-stage / 7-stage (PIPE7=1) scalar RTL (5.69 CM/MHz) and 4-wide OoO RTL (7.84 CM/MHz)',
+      'Boots Linux 7.3.6 to BusyBox on threaded Verilated RTL (t64_soc_top & two-die t64_duo_top)',
+      'Native Clang/LLVM 22.1.8 compiler, LLD linker, musl 1.2.5 and depth-12 Bitwuzla lockstep proof',
     ],
     to: '/cores',
     cta: 'Explore Cores & Performance',
   },
   {
     tag: 'LANE · Vector & Graphics',
-    badge: 'v1.0-RATIFIED',
+    badge: 'v1.0-RATIFIED + EXT',
     accent: 'text-cyan-300',
     border: 'border-cyan-500/30',
     title: 'Scalable Parallelism for Graphics and Media',
     prose:
       'Instead of bolting a separate GPU architecture onto the side of a CPU, LANE brings vector computing and GPU-style parallel waves into the same instruction set. Software writes once and scales cleanly across narrow low-power chips or wide workstation accelerators.',
     facts: [
-      'Vector registers adapt from 128-bit to 4096-bit hardware widths automatically',
-      'Standard floating-point maths shares the vector file, saving chip area',
-      'Supports Khronos Vulkan 1.4 workloads and fast workgroup-local scratchpad memory',
+      '200 MHz 55 nm pipelined LANE/MAC datapath (PIPE_DATAPATH=1) with 20/20 formal equivalence proofs',
+      'Vector registers adapt from 128-bit to 4096-bit widths; scalar FP shares lane 0 to save die area',
+      'Native Vulkan 1.4.363.1 ICD, SPIR-V lowering, 386/386 OCP-MX CTS passes & live Linux Cornell Box',
     ],
     to: '/isa',
     cta: 'Read About the ISA',
@@ -54,9 +54,9 @@ const FOUR_PILLARS = [
     prose:
       'Modern AI workloads spend most of their energy waiting on memory. TILE pairs 2D matrix engines with background data transfers tracked by simple hardware tickets, so the chip can calculate one block of data while fetching the next without stalling.',
     facts: [
-      'Supports dense matrices, 2:4 structured sparsity and modern OCP microscaling formats',
-      'Numeric formats live in a look-up table, leaving room for future AI formats',
-      'Background transfers travel on a dedicated memory lane so CPU responsiveness stays sharp',
+      'Supports dense matrices, 2:4 structured sparsity and modern OCP microscaling formats (MXFP8/6/4)',
+      'Numeric formats live in a 64-entry look-up table, leaving 37 slots open for future AI formats',
+      'Background transfers travel on a dedicated coherent B-plane with hardware DMA snooping',
     ],
     to: '/architecture',
     cta: 'Explore SoC & Memory',
@@ -71,8 +71,8 @@ const FOUR_PILLARS = [
       'When a single piece of silicon is no longer enough, T64-XLINK links four OKTACEL-64 chiplets directly together on a standard organic package—without expensive silicon interposers or slow protocol bridges. Every chiplet reaches its neighbours in a single hop.',
     facts: [
       'Scales smoothly from 16 agents on one die to 64 coherent agents across four chiplets',
-      'Built for royalty-free OCP Bunch of Wires 2.0 with automatic error replay',
-      'Three power-saving modes cut wire switching energy by more than half under stress',
+      'Live Linux 7.3.6 boot on two-die t64_duo_top with MMIO, DMA and IRQs crossing XLINK',
+      '556,056 bit-exact stress packets with 8,975 CRC faults recovered and 53.66% wire power savings',
     ],
     to: '/chiplets',
     cta: 'Explore Chiplets & T64-XLINK',
@@ -85,7 +85,7 @@ const VISITOR_PATHS = [
     accent: 'text-amber-300',
     title: 'Silicon & SoC Designers',
     prose:
-      'See how the processor pipeline, on-chip memory network and quad-chiplet links are put together, alongside open-source process node flows from 180 nm down to 55 nm.',
+      'Inspect the 5/7-stage scalar and 4-wide OoO RTL cores, dual-plane radial memory fabric, T64-XLINK chiplets, and 55 nm ics55 worst-corner timing signoff alongside 130 nm and 180 nm open-PDK flows.',
     links: [
       { label: 'Cores & Pipelines', to: '/cores' },
       { label: 'Buses & Fabric', to: '/buses' },
@@ -97,7 +97,7 @@ const VISITOR_PATHS = [
     accent: 'text-cyan-300',
     title: 'Software, Compiler & OS Teams',
     prose:
-      'Understand the instruction formats, inspect all 134 canonical instructions, and see how our native LLVM 22 compiler and Linux 7.3.6 port target OKTACEL-64.',
+      'Understand the instruction formats, inspect all 156 canonical instructions across v1.0, v1.2 BASE_PERF and LANE_COMPUTE, and see how LLVM 22.1.8, musl 1.2.5 and Linux 7.3.6 target OKTACEL-64.',
     links: [
       { label: 'ISA & Profiles', to: '/isa' },
       { label: 'Instruction Explorer', to: '/instructions' },
@@ -109,7 +109,7 @@ const VISITOR_PATHS = [
     accent: 'text-emerald-300',
     title: 'Commercial Tape-Out & Licensing',
     prose:
-      'OKTACEL-64 is open source to study, simulate and build software on. Companies manufacturing chips with ASIC or foundry PDK-approved RTL files license certified packages.',
+      'OKTACEL-64 is open source to study, simulate and build software on across its 11-repository ecosystem. Companies manufacturing chips with ASIC or foundry PDK-approved RTL files license certified packages.',
     links: [
       { label: 'Licensing & Commercial Fees', to: '/licensing' },
       { label: 'SoC & Memory Architecture', to: '/architecture' },
@@ -123,30 +123,30 @@ const ECOSYSTEM_STACK = [
     name: 'Operating Systems, Graphics & Applications',
     tone: 'border-indigo-500/35 bg-indigo-500/8',
     badge: 'text-indigo-300',
-    licence: 'Open Source (Apache-2.0)',
-    prose: 'Runs Linux 7.3.6 with a BusyBox shell, Khronos Vulkan 1.4 graphics tests and verified CoreMark 2K workloads.',
+    licence: 'GPL-2.0 / Apache-2.0 / MIT',
+    prose: 'Boots Linux 7.3.6 + BusyBox 1.37.0 on Verilated RTL (t64_soc_top & t64_duo_top), runs Vulkan 1.4.363.1 (386/386 OCP-MX CTS), OKTACEL RISE, Pathways Cornell Box and CoreMark 2K.',
     to: '/abi',
     cta: 'Software Stack',
   },
   {
     layer: 'Layer 4',
-    name: 'Native Compiler, Linker & Binary Standard',
+    name: 'Native Compiler, Linker & C Standard Library',
     tone: 'border-cyan-500/35 bg-cyan-500/8',
     badge: 'text-cyan-300',
-    licence: 'Open Source (Apache-2.0)',
-    prose: 'A native Clang and LLVM 22 toolchain builds standard 64-bit ELF binaries directly—no translation from another architecture.',
+    licence: 'LLVM-Exception / MIT',
+    prose: 'A native Clang/LLVM 22.1.8 toolchain, LLD linker, compiler-rt builtins and musl 1.2.5 port emit standard ELF64 (0x7464) binaries directly—zero translation from another ISA.',
     to: '/abi',
-    cta: 'ABI & LLVM 22',
+    cta: 'ABI & LLVM 22.1.8',
   },
   {
     layer: 'Layer 3',
-    name: 'Unified 64-Bit Instruction Set (v1.0-RATIFIED)',
+    name: 'Unified 64-Bit Instruction Set (v1.0 / v1.2 / v1.4)',
     tone: 'border-amber-500/35 bg-amber-500/8',
     badge: 'text-amber-300',
     licence: 'Open Spec (CC-BY-4.0)',
-    prose: 'One master JSON table defines all 134 instructions across scalar, vector and matrix profiles, automatically generating decoders and compiler tables.',
+    prose: 'One canonical JSON table (oktacel-isa) defines all 156 instructions across ratified v1.0, v1.2 BASE_PERF, and LANE_COMPUTE profiles, generating hardware decoders and LLVM TableGen.',
     to: '/instructions',
-    cta: '134 Instructions',
+    cta: '156 Instructions',
   },
   {
     layer: 'Layer 2',
@@ -154,17 +154,17 @@ const ECOSYSTEM_STACK = [
     tone: 'border-emerald-500/35 bg-emerald-500/8',
     badge: 'text-emerald-300',
     licence: 'Open Reference · Commercial ASIC Fee',
-    prose: 'Synthesisable SystemVerilog cores, a dual-plane on-chip memory network, dual-5K display engine and quad-chiplet T64-XLINK fabric.',
+    prose: 'Synthesizable SystemVerilog 5/7-stage scalar and 4-wide OoO cores, 200 MHz LANE shader/MAC units, dual-plane memory fabric with RTL B-plane DMA snooping, dual-5K DPU and T64-XLINK.',
     to: '/architecture',
     cta: 'SoC Architecture',
   },
   {
     layer: 'Layer 1',
-    name: 'Formal Proofs, Foundry PDKs & Commercial Silicon',
+    name: 'Formal Proofs, 55 nm Hardening & Commercial Silicon',
     tone: 'border-amber-400/45 bg-amber-400/10',
     badge: 'text-amber-200',
     licence: 'Commercial PDK / ASIC Licence',
-    prose: 'Mathematical correctness proofs paired with open-source PDK experiments and fee-bearing, foundry-ready RTL packages for commercial tape-out.',
+    prose: 'Bitwuzla <1M-variable proofs paired with 55 nm ics55 signoff (rpc1-phy-lane at 204.7 MHz worst-corner, 0 DRC/LVS across 9 corners), open-PDK macros and commercial foundry RTL drops.',
     to: '/licensing',
     cta: 'View Licensing',
   },
@@ -188,10 +188,10 @@ export function HomePage() {
           <div className="grid items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-6">
               <div className="mb-4 flex flex-wrap items-center gap-2">
-                <StatusPill status="v1.0-RATIFIED" />
+                <StatusPill status="v1.0 · v1.2 · v1.4 RATIFIED" />
                 <span className="inline-flex items-center gap-1 rounded-full border border-slate-700/80 bg-slate-900/80 px-2.5 py-0.5 font-mono text-[11px] text-slate-300">
                   <Sparkles className="h-3 w-3 text-amber-400" />
-                  Open Ecosystem · Commercial Silicon
+                  11-Repo Open Ecosystem · Commercial Silicon
                 </span>
               </div>
 
@@ -234,7 +234,7 @@ export function HomePage() {
                   className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/85 px-5 py-3 text-sm font-semibold text-slate-100 transition hover:border-cyan-400/50 hover:text-cyan-200"
                 >
                   <Binary className="h-4 w-4 text-cyan-400" />
-                  Browse 134 Instructions
+                  Browse 156 Instructions
                 </Link>
                 <Link
                   to="/licensing"
@@ -342,10 +342,10 @@ export function HomePage() {
           </div>
 
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <MetricTile label="Instruction Set" value="134 Opcodes" detail="111 frozen v1.0-ratified instructions plus 23 draft performance extensions." accent="amber" />
-            <MetricTile label="Chiplet Scale" value="64 Agents" detail="Four identical chiplets linked directly on an organic package, sharing one memory space." accent="indigo" />
-            <MetricTile label="Proven Hardware" value="Formal RTL" detail="Every core, memory controller and chiplet link is checked with mathematical proofs." accent="cyan" />
-            <MetricTile label="Working Software" value="Linux 7.3.6" detail="Native LLVM 22 compiler, BusyBox shell, CoreMark 2K and Vulkan 1.4 bring-up." accent="emerald" />
+            <MetricTile label="Instruction Set" value="156 Opcodes" detail="111 frozen v1.0 rows, 23 ratified v1.2 BASE_PERF rows, plus 22 LANE_COMPUTE extensions." accent="amber" />
+            <MetricTile label="Verified RTL" value="7.84 CM/MHz" detail="4-wide OoO RTL (5.69 scalar, PIPE7=1) & 55 nm rpc1-phy-lane closed at 204.7 MHz worst-corner." accent="cyan" />
+            <MetricTile label="Chiplet Scale" value="64 Agents" detail="Four identical chiplets on an organic package, plus live Linux boot on two-die t64_duo_top." accent="indigo" />
+            <MetricTile label="Working Software" value="Linux 7.3.6" detail="Native LLVM 22.1.8, musl 1.2.5, BusyBox, Vulkan 1.4.363.1 & 386/386 OCP-MX CTS." accent="emerald" />
           </div>
         </div>
       </section>

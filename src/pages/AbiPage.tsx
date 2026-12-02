@@ -36,24 +36,24 @@ LI.X     r11, 64                 ; write()
 ADDI     r4, r0, 1               ; stdout
 ECALL                            ; enter Ring 1 kernel cleanly`;
 
-const TOOLCHAIN_CMD = `# Build the native LLVM 22 Clang & LLD compiler overlay
-uv run python tools/task.py llvm-overlay-build
+const TOOLCHAIN_CMD = `# Check canonical ISA encodings (in oktacel-isa)
+python -B -m tools.opcodes.parse --check
 
-# Compile and run CoreMark 2K natively on Verilator RTL
-uv run python tools/task.py bench-coremark --march t64v1.0
-uv run python tools/task.py bench-coremark-rtl
+# Compile and run CoreMark 2K natively on Verilated RTL (in oktacel-soc)
+python -B tools/task.py bench-coremark --march t64v1.0
+python -B tools/task.py bench-coremark-rtl
 
-# Run the 17-test bare-metal Linux boot & MMU verification suite
-uv run python tools/task.py sys`;
+# Boot Linux 7.3.6 to BusyBox on threaded Verilated RTL (t64_soc_top)
+python -B tools/task.py linux-boot-rtl`;
 
 export function AbiPage() {
   return (
     <div>
       <PageHero
-        eyebrow="Software Standard · ELF64 & Native LLVM 22"
+        eyebrow="Software Standard · ELF64 & Native LLVM 22.1.8"
         title="Clean Calling Conventions, ELF Binaries and Native Tooling"
-        subtitle="A practical 64-bit software standard designed so compilers produce tight, predictable machine code—backed by a native Clang/LLVM 22 compiler, LLD linker and a booting Linux 7.3.6 kernel port."
-        badges={['ELF64 (0x7464)', 'LLVM 22 NATIVE', 'LINUX 7.3.6']}
+        subtitle="A practical 64-bit software standard designed so compilers produce tight, predictable machine code—backed by a native Clang/LLVM 22.1.8 compiler, LLD linker, musl 1.2.5 libc, BusyBox 1.37.0 and a booting Linux 7.3.6 kernel port on Verilated RTL."
+        badges={['ELF64 (0x7464)', 'LLVM 22.1.8 NATIVE', 'LINUX 7.3.6 + MUSL 1.2.5']}
         jumpLinks={[
           { id: 'registers', label: 'Registers & Calling Rules' },
           { id: 'relocations', label: 'ELF Binaries & Addressing' },
@@ -198,10 +198,10 @@ export function AbiPage() {
               </div>
               <div className="grid gap-3 sm:grid-cols-4 font-mono text-xs">
                 {[
-                  { step: '01', name: 'Clang 22', desc: 'Compiles C/C++ for oktacel64-unknown-elf' },
-                  { step: '02', name: 'Optimiser', desc: 'Standard LLVM -O3 middle-end passes' },
+                  { step: '01', name: 'Clang 22.1.8', desc: 'Targets oktacel64-unknown-linux-gnu & -elf' },
+                  { step: '02', name: 'Optimiser', desc: 'Standard LLVM -O3 passes + PMASK if-conversion' },
                   { step: '03', name: 'Code Gen', desc: 'Native instruction selection & register allocation' },
-                  { step: '04', name: 'LLD Linker', desc: 'Produces ELF64 images ready for RTL & Linux' },
+                  { step: '04', name: 'LLD + musl', desc: 'Produces ELF64 binaries for Linux 7.3.6 & RTL' },
                 ].map((s) => (
                   <div key={s.step} className="rounded-xl border border-slate-800 bg-slate-950/80 p-3.5">
                     <div className="font-bold text-amber-300">{s.step} · {s.name}</div>
@@ -210,8 +210,8 @@ export function AbiPage() {
                 ))}
               </div>
               <p className="mt-4 text-xs leading-relaxed text-slate-300">
-                All eight LLVM 22 TableGen backends pass cleanly, and the native toolchain builds CoreMark 2K,
-                LZ4, musl/BusyBox, Linux 7.3.6 and 47 SPIR-V graphics shaders for Vulkan 1.4 bring-up.
+                All eight LLVM 22.1.8 TableGen backends pass cleanly, and the native toolchain builds CoreMark 2K,
+                Dhrystone, musl 1.2.5, BusyBox 1.37.0, Linux 7.3.6 and Vulkan 1.4.363.1 workloads (386/386 OCP-MX CTS passes).
               </p>
             </div>
 
@@ -248,7 +248,7 @@ export function AbiPage() {
       </section>
 
       <ChapterNav
-        prev={{ to: '/instructions', label: 'Instruction Explorer', subtitle: 'Browse all 134 canonical opcodes' }}
+        prev={{ to: '/instructions', label: 'Instruction Explorer', subtitle: 'Browse all 156 canonical opcodes' }}
         next={{ to: '/buses', label: 'Buses & Fabric', subtitle: 'Dual-plane on-chip networks and memory paths' }}
       />
     </div>

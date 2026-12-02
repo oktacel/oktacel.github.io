@@ -52,20 +52,19 @@ const PIPELINE_STAGES = [
 ];
 
 const RTL_COREMARK = [
-  { label: '0-cycle memory · standard load · no cache', cycles: 1171072, ipc: 0.3724, cmMhz: 0.8539, extWords: '533,722' },
-  { label: '0-cycle memory · fast load · no cache', cycles: 1124201, ipc: 0.3879, cmMhz: 0.8895, extWords: '533,689' },
-  { label: '0-cycle memory · fast load · 1 KiB L1I', cycles: 1124201, ipc: 0.3879, cmMhz: 0.8895, extWords: '14,703' },
-  { label: '2-cycle memory · standard load · no cache', cycles: 1988398, ipc: 0.2193, cmMhz: 0.5029, extWords: '484,950' },
-  { label: '2-cycle memory · standard load · 1 KiB L1I', cycles: 1195333, ipc: 0.3648, cmMhz: 0.8366, extWords: '13,891' },
-  { label: '2-cycle memory · fast load · 1 KiB L1I', cycles: 1149667, ipc: 0.3793, cmMhz: 0.8698, extWords: '13,891' },
+  { label: 't64_pipeline In-Order RTL (t64v1.0 · bench-coremark-rtl)', spec: 'Dhrystone 2.1: 3.1123 DMIPS/MHz · 5/5 CRCs', cmMhz: 5.6939, badge: 'IN-ORDER RTL' },
+  { label: 't64_pipeline In-Order RTL (t64v1.2 BASE_PERF)', spec: 'Dhrystone 2.1: 3.1298 DMIPS/MHz · 5/5 CRCs', cmMhz: 5.6897, badge: 'IN-ORDER RTL' },
+  { label: 'Full SoC Bare-Metal RTL (t64_soc_top · 166.7 MHz DRAM)', spec: '173,223 timed cycles · 5/5 official CRCs', cmMhz: 5.7729, badge: 'SOC RTL' },
+  { label: '4-Wide OoO RTL (t64_ooo_core · t64v1.0 CoreMark-100)', spec: 'Synthesizable 55 nm tile-hardened OoO RTL · 5/5 CRCs', cmMhz: 7.0121, badge: '4-WIDE OOO RTL' },
+  { label: '4-Wide OoO RTL (t64_ooo_core · t64v1.2 BASE_PERF + PMASK)', spec: 'Native LLVM 22.1.8 if-conversion & BASE_PERF · 5/5 CRCs', cmMhz: 7.8382, badge: '4-WIDE OOO RTL' },
 ];
 
 const OOO_COREMARK = [
-  { config: '1-wide In-Order (RTL baseline)', spec: 'Matches Verilator RTL exactly (0.0000% difference)', cycles: 1575528, ipc: 0.2921, cmMhz: 0.6347 },
-  { config: '4-wide Out-of-Order', spec: '192-entry reorder buffer · 4-cycle L1D', cycles: 285199, ipc: 1.6134, cmMhz: 3.5063 },
-  { config: '8-wide Out-of-Order', spec: '512-entry reorder buffer · 3-cycle L1D', cycles: 219513, ipc: 2.0962, cmMhz: 4.5555 },
+  { config: '1-wide In-Order (cycle-model calibration)', spec: 'Matched to single-issue RTL baseline (0.0000% cycle delta)', cycles: 1575528, ipc: 0.2921, cmMhz: 0.6347 },
+  { config: '4-wide Out-of-Order (model)', spec: '192-entry reorder buffer · 4-cycle L1D', cycles: 285199, ipc: 1.6134, cmMhz: 3.5063 },
+  { config: '8-wide Out-of-Order (model)', spec: '512-entry reorder buffer · 3-cycle L1D', cycles: 219513, ipc: 2.0962, cmMhz: 4.5555 },
   { config: '8-wide + Fusion & NOP Folding', spec: 'Adds macro-fusion and zero-cycle alignment folding', cycles: 204663, ipc: 2.0934, cmMhz: 4.8861 },
-  { config: '10-wide Workstation Class', spec: '768-entry reorder buffer · 8 ALU · 4 Load pipes', cycles: 180291, ipc: 2.3764, cmMhz: 5.5466 },
+  { config: '10-wide Workstation Class (model)', spec: '768-entry reorder buffer · 8 ALU · 4 Load pipes', cycles: 180291, ipc: 2.3764, cmMhz: 5.5466 },
 ];
 
 export function CoresPage() {
@@ -73,25 +72,25 @@ export function CoresPage() {
     <div>
       <PageHero
         eyebrow="Cores & Microarchitecture"
-        title="Scalable Processor Cores, Accelerators and Foundry Flows"
-        subtitle="OKTACEL-64 scales from a compact, formally verified single-issue core for embedded and Linux bring-up to wide workstation-class designs—paired with graphics shader lanes, AI matrix engines and a dual-5K display controller."
-        badges={['SYNTHESISABLE RTL', 'FORMALLY VERIFIED', '5/5 COREMARK CRCS']}
+        title="Synthesizable Scalar, 4-Wide OoO, GPU & 55 nm Silicon Flows"
+        subtitle="OKTACEL-64 spans configurable 5-stage and 7-stage (PIPE7=1) scalar pipelines, a synthesizable 4-wide Out-of-Order RTL core hardened for 55 nm tiles, 200 MHz pipelined LANE shader/MAC units, AI matrix engines and a dual-5K display controller."
+        badges={['SYNTHESISABLE RTL', '7.84 CM/MHZ OOO RTL', '204.7 MHZ 55NM SIGNOFF']}
         jumpLinks={[
-          { id: 'pipeline', label: '5-Stage Core Pipeline' },
+          { id: 'pipeline', label: 'Scalar & OoO Pipelines' },
           { id: 'rtl-bench', label: 'Hardware RTL Benchmarks' },
-          { id: 'wide-bench', label: 'Wide-Core Scaling' },
+          { id: 'wide-bench', label: 'Wide-Core Modelling' },
           { id: 'subunits', label: 'Graphics, AI & Display' },
-          { id: 'pdks', label: 'Process Nodes (PDKs)' },
+          { id: 'pdks', label: '55 nm & Open PDKs' },
         ]}
       />
 
-      {/* 1. FIVE-STAGE PIPELINE — ALL STAGES VISIBLE AT ONCE */}
+      {/* 1. FIVE/SEVEN-STAGE PIPELINE & 4-WIDE OOO RTL */}
       <section id="pipeline" className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <SectionTitle
           step="01"
-          eyebrow="Scalar Processor Core"
-          title="Inside the Five-Stage OKTACEL-64 Pipeline"
-          description="Our reference scalar core (t64_pipeline.sv) keeps the instruction path deliberately clean and predictable. Rather than hiding complexity inside microcode, every stage maps directly to a small, formally verified SystemVerilog block."
+          eyebrow="Scalar & Out-of-Order Processor Cores"
+          title="Configurable 5/7-Stage Scalar Pipeline & 4-Wide OoO RTL"
+          description="Our reference scalar core (t64_pipeline.sv) runs in 5-stage or 7-stage (PIPE7=1) modes with prefix add/inc/popcnt for 55 nm timing closure, while our synthesizable 4-wide OoO core (t64_ooo_core.sv) adds a bit-sliced physical register file, pipelined execution and fast IQ/LSQ—all backed by <1M-variable Bitwuzla formal proofs."
         />
 
         {/* Visual Pipeline Flow Banner */}
@@ -141,9 +140,9 @@ export function CoresPage() {
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
           <SectionTitle
             step="02"
-            eyebrow="Measured Hardware Counters"
-            title="Real Verilator RTL CoreMark 2K Performance"
-            description="Every number below comes directly from hardware cycle counters on our synthesisable single-issue core running native LLVM 22 machine code, verified against all five official CoreMark CRCs. With realistic two-cycle memory, adding our 1 KiB instruction cache and fast load retirement improves throughput by 73%."
+            eyebrow="Measured Hardware RTL Counters"
+            title="Verified Verilator RTL CoreMark 2K & Dhrystone Results"
+            description="Every number below comes directly from CSR_MCYCLE / CSR_MINSTRET hardware counters on our synthesizable SystemVerilog RTL running native LLVM 22.1.8 machine code, verified against all five official CoreMark CRCs (seedcrc 0xe9f5, crclist 0xe714, crcmatrix 0x1fd7, crcstate 0x8e3a, crcfinal 0xe714)."
           />
 
           <div className="die-card rounded-2xl p-6">
@@ -151,7 +150,7 @@ export function CoresPage() {
               <div className="flex items-center gap-2">
                 <Gauge className="h-4 w-4 text-amber-400" />
                 <span className="font-mono text-xs font-semibold text-white">
-                  Verilator RTL · t64v1.0 · 436,052 Retired Instructions
+                  Verilator RTL · t64_pipeline &amp; t64_ooo_core · Native LLVM 22.1.8
                 </span>
               </div>
               <StatusPill status="HARDWARE RTL COUNTERS" />
@@ -161,25 +160,26 @@ export function CoresPage() {
               {RTL_COREMARK.map((row) => (
                 <div key={row.label} className="rounded-xl border border-slate-800/80 bg-slate-950/60 p-4">
                   <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
-                    <span className="font-medium text-slate-100">{row.label}</span>
-                    <div className="flex flex-wrap items-center gap-4 font-mono text-xs">
-                      <span className="text-slate-400">Cycles: <strong className="text-slate-200">{row.cycles.toLocaleString()}</strong></span>
-                      <span className="text-slate-400">External fetches: <strong className="text-cyan-300">{row.extWords}</strong></span>
-                      <span className="text-slate-400">IPC: <strong className="text-emerald-300">{row.ipc.toFixed(4)}</strong></span>
+                    <div>
+                      <span className="font-medium text-slate-100">{row.label}</span>
+                      <span className="ml-2.5 text-xs text-slate-400">{row.spec}</span>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-3 font-mono text-xs">
+                      <StatusPill status={row.badge} size="xs" />
                       <span className="font-bold text-amber-300">{row.cmMhz.toFixed(4)} CM/MHz</span>
                     </div>
                   </div>
                   <div className="mt-2.5 h-2.5 w-full overflow-hidden rounded-full bg-slate-800">
                     <div
-                      className="h-full rounded-full bg-gradient-to-r from-amber-500 to-cyan-400"
-                      style={{ width: `${Math.min(100, (row.cmMhz / 0.95) * 100)}%` }}
+                      className="h-full rounded-full bg-gradient-to-r from-amber-500 via-emerald-400 to-cyan-400"
+                      style={{ width: `${Math.min(100, (row.cmMhz / 8.5) * 100)}%` }}
                     />
                   </div>
                 </div>
               ))}
             </div>
             <p className="mt-4 text-xs leading-relaxed text-slate-400">
-              Engineering benchmark recorded on the single-issue core with flat data RAM and a physical instruction cache. Official CRCs matched for both performance and validation seeds across 1-iteration and 12-iteration runs.
+              Recorded directly from Verilated SystemVerilog RTL (`bench-coremark-rtl`, `soc-baremetal-rtl` on the 166.7 MHz recalibrated DRAM model, and `t64_ooo_core` cache-top). Ratified v1.2 `BASE_PERF` + LLVM `PMASK` if-conversion lifts 4-wide OoO RTL to 7.8382 CoreMark/MHz.
             </p>
           </div>
         </div>
@@ -241,7 +241,7 @@ export function CoresPage() {
             step="04"
             eyebrow="Specialised Compute & Media"
             title="Graphics Shader Lanes, AI Matrix Engines and Dual-5K Display"
-            description="Alongside the scalar CPU, a OKTACEL-64 system brings together modular graphics, matrix and display engines that all read and write the same unified memory."
+            description="Alongside the scalar and OoO CPUs, an OKTACEL-64 system brings together modular graphics, matrix and display engines that all read and write the same unified coherent memory."
           />
 
           <div className="grid gap-6 md:grid-cols-2">
@@ -249,18 +249,18 @@ export function CoresPage() {
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
                   <Cpu className="h-5 w-5 text-cyan-400" />
-                  <h3 className="text-lg font-bold text-white">Graphics &amp; Vector Shader Unit</h3>
+                  <h3 className="text-lg font-bold text-white">200 MHz Graphics &amp; Vector Shader Unit</h3>
                 </div>
-                <span className="font-mono text-xs text-cyan-300">t64_lane_alu.sv</span>
+                <span className="font-mono text-xs text-cyan-300">t64_lane_alu.sv · PIPE_DATAPATH=1</span>
               </div>
               <p className="mt-3 text-sm leading-relaxed text-slate-300">
-                Processes 32-bit integer and floating-point shader packets alongside perspective divide and
-                triangle coverage. Chip designers can choose <strong>1, 2 or 4 physical execution lanes</strong>{' '}
-                to balance area against speed—while software always sees a consistent 32-thread Vulkan subgroup.
+                Pipelined 200 MHz (55 nm worst-corner) shader ALU and program engine processing 32-bit integer,
+                FP16/FP32 FMA, perspective divide and triangle coverage. Designers can scale <strong>1, 2 or 4 physical execution lanes</strong>{' '}
+                while software sees a consistent 32-thread Vulkan 1.4 subgroup.
               </p>
               <div className="mt-4 flex flex-wrap gap-2 text-xs text-slate-300">
-                <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" /> 16,748 FP32 pairs verified</span>
-                <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" /> Vulkan 1.4.357 guest loader</span>
+                <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" /> 20/20 lane_pipe formal proofs</span>
+                <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" /> Vulkan 1.4.363.1 · 386/386 OCP-MX CTS</span>
               </div>
             </div>
 
@@ -270,7 +270,7 @@ export function CoresPage() {
                   <Layers className="h-5 w-5 text-emerald-400" />
                   <h3 className="text-lg font-bold text-white">AI Matrix Engine &amp; Ticket Queue</h3>
                 </div>
-                <span className="font-mono text-xs text-emerald-300">t64_mx_dot.sv · t64_ticket_graph.sv</span>
+                <span className="font-mono text-xs text-emerald-300">t64_mx_dot_p.sv · t64_ticket_graph.sv</span>
               </div>
               <p className="mt-3 text-sm leading-relaxed text-slate-300">
                 Dedicated hardware dot-product units handle dense matrix multiplication, modern OCP
@@ -313,9 +313,9 @@ export function CoresPage() {
       <section id="pdks" className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <SectionTitle
           step="05"
-          eyebrow="Open-Source Silicon Exploration"
-          title="Tested Across Four Process-Node Families (180 nm to 55 nm)"
-          description="Our automated LibreLane synthesis and layout flow evaluates OKTACEL-64 hardware blocks across open-source 180 nm, 130 nm and 55 nm process design kits. Companies wishing to obtain foundry-qualified, PDK-approved RTL drops for commercial tape-out can license certified packages."
+          eyebrow="55 nm Hardening & Open-PDK Silicon Flows"
+          title="Hardened at 55 nm (204.7 MHz Worst-Corner) & Open PDKs to 180 nm"
+          description="On 55 nm ics55, rpc1-phy-lane closed at 204.7 MHz worst-corner (MAX_125/Cworst) with 0 setup/hold/DRC/LVS across 9 corners, alongside 166.7 MHz SoC fabric / 200 MHz GPU lane budgets and DRC/LVS-clean ihp-sg13g2 and gf180mcuD macros. Commercial foundry-qualified RTL drops are licensed per node."
         />
 
         <div className="die-card overflow-hidden rounded-2xl">

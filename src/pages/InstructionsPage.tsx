@@ -3,7 +3,7 @@ import { Search, Binary, Filter, Lock, Cpu } from 'lucide-react';
 import { PageHero, StatusPill, BitDiagram, ChapterNav, type BitSegment } from '../components/UiPrimitives';
 import { INSTRUCTIONS, ISA_VERSION, type InstructionRow } from '../data/generated';
 
-const PROFILES = ['ALL', 'BASE', 'LANE', 'TILE', 'GFX_PROVISIONAL', 'BASE_PERF', 'IC_RANGE'] as const;
+const PROFILES = ['ALL', 'BASE', 'LANE', 'TILE', 'BASE_PERF', 'LANE_COMPUTE', 'GFX_PROVISIONAL', 'IC_RANGE'] as const;
 
 function buildWordSegments(insn: InstructionRow, wordIndex: 0 | 1): BitSegment[] {
   const baseBit = wordIndex * 32;
@@ -100,9 +100,9 @@ export function InstructionsPage() {
     <div>
       <PageHero
         eyebrow={`Master Encoding Table · ${ISA_VERSION}`}
-        title="Complete 134-Instruction Reference & Bit Inspector"
-        subtitle="Every instruction below is generated directly from the master OKTACEL-64 specification file—the exact same source that builds our hardware decoders and LLVM 22 compiler tables. Filter by profile or search by name, then select any row to view its exact bit layout."
-        badges={['134 CANONICAL ROWS', '0..110 FROZEN v1.0', 'ZERO COLLISIONS']}
+        title={`Complete ${INSTRUCTIONS.length}-Instruction Reference & Bit Inspector`}
+        subtitle="Every instruction below is generated directly from the canonical OKTACEL-64 encoding table—the exact same source that builds our hardware decoders and LLVM 22.1.8 TableGen backends. Filter by profile or search by name, then select any row to inspect its bit layout."
+        badges={[`${INSTRUCTIONS.length} CANONICAL ROWS`, '0..110 v1.0 FROZEN', '111..133 v1.2 RATIFIED']}
       />
 
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
@@ -207,9 +207,13 @@ export function InstructionsPage() {
             <div className="flex flex-wrap items-center gap-3">
               <span className="inline-flex items-center gap-1.5">
                 <Lock className="h-3.5 w-3.5 text-amber-400" />
-                {selected.index <= 110
+                {selected.index <= 106
                   ? 'Frozen in ratified v1.0 block (rows 0–110)'
-                  : 'Draft v1.2 extension row (111–133)'}
+                  : selected.index <= 110
+                    ? 'Reserved provisional GFX slot in v1.0 block (rows 107–110)'
+                    : selected.index <= 133
+                      ? 'Ratified v1.2 BASE_PERF extension row (rows 111–133)'
+                      : 'Provisional LANE_COMPUTE extension row (rows 134–155)'}
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <Cpu className="h-3.5 w-3.5 text-cyan-400" />

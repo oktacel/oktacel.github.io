@@ -14,18 +14,18 @@ const TIERS = [
   {
     name: 'Open Source & Research',
     price: '$0',
-    cadence: 'Apache-2.0 (Code & Reference RTL) · CC-BY-4.0 (Specifications)',
+    cadence: 'CC-BY-4.0 (Specs) · Apache-2.0 (RTL/Sim/Vulkan) · LLVM-Exception · GPL-2.0 (Linux) · MIT (musl)',
     badge: 'OPEN SOURCE',
     highlight: false,
     accent: 'border-emerald-500/35',
     summary:
-      'Designed for universities, students, hobbyists and software engineers who want to study the architecture, compile software, boot Linux or run simulations without any fee.',
+      'Designed for universities, students, hobbyists and software engineers who want to study the architecture, compile software, boot Linux or run simulations across the 11-repository ecosystem without any fee.',
     includes: [
-      'Complete v1.0-ratified ISA and ELF64 ABI specifications (CC-BY-4.0)',
-      'Native Clang/LLVM 22 compiler, assembler, linker and Linux 7.3.6 port',
-      'Verilator simulator, functional emulator and formal verification scripts',
-      'Public reference RTL for learning, simulation and academic research',
-      'Open-source process exploration configs (gf180mcuD, ihp-sg13g2 and ics55 preview)',
+      'Complete v1.0, v1.2 BASE_PERF and v1.4 Platform Interrupt specs & ELF64 ABI (CC-BY-4.0)',
+      'Native Clang/LLVM 22.1.8 overlay (Apache-2.0 WITH LLVM-exception) and musl 1.2.5 (MIT)',
+      'Linux 7.3.6 arch/oktacel kernel overlay (GPL-2.0-only) and reproducible OS builder (Apache-2.0)',
+      'Threaded Verilator RTL simulator, Vulkan 1.4 ICD, demos and Bitwuzla formal proofs (Apache-2.0)',
+      'Open-source process exploration configs (gf180mcuD, ihp-sg13g2 and ics55 55 nm preview)',
     ],
     note: 'Intended for open software, education and non-commercial research. Does not include commercial foundry signoff or PDK-approved ASIC RTL packages.',
   },
@@ -99,14 +99,14 @@ const SCENARIOS = [
 
 const SCOPE_MATRIX = [
   {
-    deliverable: 'ISA v1.0-ratified specification, ELF ABI and governance documents',
+    deliverable: 'ISA v1.0 / v1.2 / v1.4 ratified specifications, ELF ABI and governance documents',
     oss: 'Included (CC-BY-4.0)',
     commercial: 'Included with change tracking',
     feeRequired: false,
   },
   {
-    deliverable: 'LLVM 22 compiler, assembler, linker and Linux 7.3.6 overlay',
-    oss: 'Included (Apache-2.0)',
+    deliverable: 'LLVM 22.1.8 compiler overlay, musl 1.2.5 libc and Linux 7.3.6 kernel overlay',
+    oss: 'Included (LLVM-exc / MIT / GPL-2.0)',
     commercial: 'Included with release support',
     feeRequired: false,
   },
