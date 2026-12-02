@@ -1,5 +1,5 @@
 {
-  "version": "1.0-RFC-session-4",
+  "version": "1.4-ratified+lane-compute-prov",
   "byte_order": "little",
   "bit_numbering": "packet bit 0 is word 0 bit 0; packet bit 32 is word 1 bit 0",
   "reserved_bits": "zero",
@@ -2785,6 +2785,29 @@
     },
     "CSR_DMA_FAULT_ACK": {
       "address": 269
+    },
+    "CSR_HART_ID": {
+      "address": 270
+    },
+    "CSR_SCOUNTEREN": {
+      "address": 271,
+      "bits": {
+        "CY": 0,
+        "TM": 1,
+        "IR": 2
+      }
+    },
+    "CSR_PRED": {
+      "address": 272
+    },
+    "CSR_MCYCLE": {
+      "address": 2816
+    },
+    "CSR_TIME": {
+      "address": 2817
+    },
+    "CSR_MINSTRET": {
+      "address": 2818
     }
   },
   "fmt_registry": [
@@ -2914,6 +2937,8 @@
     "WAVE_STACK_DEPTH": 9,
     "XSAVE_LANE_BYTES": 10,
     "XSAVE_TILE_BYTES": 11,
-    "XSAVE_BASE_BYTES": 12
+    "XSAVE_BASE_BYTES": 12,
+    "ESCAPE_BITS": 13,
+    "FEATURE2": 14
   }
 }

@@ -42,7 +42,7 @@ export interface PdkProfile {
   inSweep: boolean;
 }
 
-export const ISA_VERSION = "1.0-RFC-session-4";
+export const ISA_VERSION = "1.4-ratified+lane-compute-prov";
 export const INSTRUCTIONS: InstructionRow[] = [
   {
     "index": 0,
@@ -9760,7 +9760,9 @@ export const SYS_INFO_QUERIES: Record<string, number> = {
   "WAVE_STACK_DEPTH": 9,
   "XSAVE_LANE_BYTES": 10,
   "XSAVE_TILE_BYTES": 11,
-  "XSAVE_BASE_BYTES": 12
+  "XSAVE_BASE_BYTES": 12,
+  "ESCAPE_BITS": 13,
+  "FEATURE2": 14
 };
 export const CSR_LIST: Record<string, { address: number; bits?: Record<string, number> }> = {
   "MCTL": {
@@ -9809,6 +9811,29 @@ export const CSR_LIST: Record<string, { address: number; bits?: Record<string, n
   },
   "CSR_DMA_FAULT_ACK": {
     "address": 269
+  },
+  "CSR_HART_ID": {
+    "address": 270
+  },
+  "CSR_SCOUNTEREN": {
+    "address": 271,
+    "bits": {
+      "CY": 0,
+      "TM": 1,
+      "IR": 2
+    }
+  },
+  "CSR_PRED": {
+    "address": 272
+  },
+  "CSR_MCYCLE": {
+    "address": 2816
+  },
+  "CSR_TIME": {
+    "address": 2817
+  },
+  "CSR_MINSTRET": {
+    "address": 2818
   }
 };
 export const DESCRIPTOR_LAYOUT: Record<string, [number, number]> = {
